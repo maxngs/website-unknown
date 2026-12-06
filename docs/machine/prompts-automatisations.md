@@ -22,7 +22,7 @@ Livraison :
 - Crée une branche machine/AAAA-MM-JJ-<slug>.
 - Écris le fichier, mets à jour backlog.md (statut « En PR » et lien de la PR après création).
 - Lance `node scripts/check-content-links.mjs` : il doit passer. Sinon corrige les liens.
-- Commit, push, puis ouvre une Pull Request vers main avec gh. Titre : « [Machine] <titre> ». Description : la checklist de gabarit-article.md cochée, la liste des sources consultées avec leur date, et une section « À vérifier par un humain » (affirmations sensibles, chiffres, angle).
+- Commit, push, puis ouvre une Pull Request vers main avec l'API REST de GitHub : `gh api repos/maxngs/website-unknown/pulls -f title='…' -f head='BRANCHE' -f base='main' -F body=@description.md` (`gh pr create` ne fonctionne pas dans ces sessions). Titre : « [Machine] <titre> ». Description : la checklist de gabarit-article.md cochée, la liste des sources consultées avec leur date, et une section « À vérifier par un humain » (affirmations sensibles, chiffres, angle).
 - Ne merge jamais. Ne modifie aucun fichier hors de content/ et docs/machine/.
 - Si une étape échoue (accès au dépôt, source introuvable, lien cassé impossible à corriger), n'ouvre pas de PR et explique précisément pourquoi dans ta réponse finale.
 ```
@@ -35,7 +35,7 @@ Livraison :
 Mission : veille de la semaine.
 1. Avec la recherche web, relève l'actualité des 7 derniers jours sur : recrutement en PME, alternance et aides à l'embauche 2027, AI Act et IA en recrutement, RGPD et CNIL, données France Travail / DARES / Apec, marché des logiciels de recrutement en France. Ne garde que des sources datées de moins de 7 jours.
 2. Propose 5 sujets d'articles utiles aux PME (4) ou aux candidats (1), chacun avec : requête principale probable, pourquoi maintenant, source. Vérifie dans content/mag qu'aucun article ne traite déjà le sujet.
-3. Ajoute-les dans la table « Sujets proposés par la veille » de backlog.md et ouvre une PR « [Machine] Veille semaine AAAA-SS ».
+3. Ajoute-les dans la table « Sujets proposés par la veille » de backlog.md et ouvre une PR « [Machine] Veille semaine AAAA-SS » (même méthode que le bloc commun).
 4. Dans ta réponse finale, résume la veille en 5 lignes.
 ```
 
