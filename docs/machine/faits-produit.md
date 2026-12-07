@@ -28,4 +28,4 @@ Dernière mise à jour : 6 décembre 2026.
 | Société | Hiry, 36 RUE RASPAIL, L'ESCALATOR 36-40, 92300 LEVALLOIS-PERRET ; SIREN : 104764493 ; date de création : 11/05/2026 |
 | Soutiens | L'Escalator, Google for Startups, Le Lab RH, Station F ; partenaire de l'APEC |
 | Homonyme | Aucun lien avec hiry.com |
-| Ce que Hiry ne fait pas | Pas de décision automatique ; pas d'entraînement de modèle propre ; pas de base de CV externe achetée ; [à compléter] |
+| Ce que Hiry ne fait pas | Pas de décision automatique ; pas d'entraînement de modèle propre ; pas de base de CV externe achetée ; contractualisation avec le salariés ; gestion de la paie ; [à compléter] |
