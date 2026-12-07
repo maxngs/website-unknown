@@ -22,7 +22,7 @@ export interface BlogPostMeta {
   description: string;
   /** Date de publication (frontmatter, ISO 8601). */
   date: string;
-  /** Date de dernière modification du fichier MDX (mtime, ISO 8601). */
+  /** Date de dernière modification : frontmatter `updated`, sinon `date` (ISO 8601). */
   dateModified: string;
   author: string;
   /** Slug d'auteur Person (cf. lib/authors.ts). Si absent, on utilise `author` comme Organization. */
@@ -44,6 +44,25 @@ export interface BlogPost extends BlogPostMeta {
   content: string;
 }
 
+/**
+ * Date de dernière modification affichée et balisée (dateModified).
+ * Priorité au champ `updated` du frontmatter (vraie mise à jour éditoriale),
+ * puis à `date` (publication). Le mtime du fichier n'est qu'un dernier recours :
+ * il change à chaque déploiement et donnerait la même date à tous les articles.
+ */
+function resolveDateModified(data: Record<string, unknown>, filePath: string): string {
+  const toIso = (v: unknown): string | null => {
+    if (v instanceof Date && !Number.isNaN(v.getTime())) return v.toISOString().slice(0, 10);
+    if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return v.slice(0, 10);
+    return null;
+  };
+  return (
+    toIso(data.updated) ??
+    toIso(data.date) ??
+    fs.statSync(filePath).mtime.toISOString().slice(0, 10)
+  );
+}
+
 /** Calcule le temps de lecture (~200 mots/min, minimum 1 min). */
 function computeReadingTime(content: string): number {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
@@ -57,8 +76,7 @@ function buildMeta(silo: SiloSlug, filename: string): BlogPostMeta | null {
   const { data, content } = matter(fileContent);
 
   const published = data.published !== false;
-  const stats = fs.statSync(filePath);
-  const dateModified = stats.mtime.toISOString().slice(0, 10);
+  const dateModified = resolveDateModified(data, filePath);
 
   return {
     silo,
@@ -109,8 +127,7 @@ export function getPost(silo: SiloSlug, slug: string): BlogPost | null {
 
   if (data.published === false) return null;
 
-  const stats = fs.statSync(filePath);
-  const dateModified = stats.mtime.toISOString().slice(0, 10);
+  const dateModified = resolveDateModified(data, filePath);
 
   return {
     silo,
