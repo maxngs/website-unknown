@@ -20,9 +20,9 @@ Dernière mise à jour : 6 décembre 2026.
 | Hébergement | Union européenne (fichiers compris) ; l'échange vocal passe par Vertex AI en région UE |
 | Conformité | RGPD ; conçu pour l'AI Act (obligations haut risque applicables au 2 décembre 2027) |
 | Modèle commercial | Abonnement mensuel, offres d'emploi illimitées |
-| Prix | À partir de [prix] € HT par mois |
+| Prix | À partir de 249 € HT par mois |
 | Gratuité | Gratuit pour les offres réservées à une école ou à un salon partenaire |
-| Délai de démarrage | [délai] après la démo |
+| Délai de démarrage | 1 à 2 semaines après la démo |
 | Démo | 30 minutes, sur https://hiry.fr/fr/demo (actuellement /fr/entreprises/demo) |
 | Équipe fondatrice | Maxime Noguès (fondateur, CTO) ; Stéphanie Noguès (co-fondatrice, COO) |
 | Société | Hiry SAS, Paris ; date de création : [à confirmer] |
