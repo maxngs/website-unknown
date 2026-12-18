@@ -29,8 +29,8 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 
 | # | Métier | Requête principale | Statut | PR |
 | --- | --- | --- | --- | --- |
-| F1 | Commercial (technico-commercial) | fiche de poste commercial | À faire | |
-| F2 | Assistant(e) RH | fiche de poste assistant rh | À faire | |
+| F1 | Commercial (technico-commercial) | fiche de poste commercial | En PR | #4 |
+| F2 | Assistant(e) RH | fiche de poste assistant rh | En PR | #6 |
 | F3 | Assistant(e) de direction | fiche de poste assistante de direction | À faire | |
 | F4 | Office manager | office manager fiche de poste | À faire | |
 | F5 | Comptable | fiche de poste comptable | À faire | |
