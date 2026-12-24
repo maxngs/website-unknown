@@ -2,9 +2,9 @@
 
 ## Emplacement et nom de fichier
 
-- `content/mag/<silo>/<slug>.mdx`, silo parmi `entreprises`, `candidats`, `ecoles`, `etudes`.
+- `content/mag/<silo>/<slug>.mdx`, silo parmi `entreprises`, `candidats`, `etudes` (le silo `ecoles` est supprimé).
 - Slug en minuscules, sans accents, mots séparés par des tirets, **sans année** (on met à jour l'article, pas l'URL).
-- URL publique : `/fr/mag/<silo>/<slug>`. Dans le contenu, les liens internes s'écrivent sans `/fr` : `/mag/entreprises/mon-article`, `/glossaire/soft-skills`, `/entreprises`, `/entreprises/demo`, `/candidats`.
+- URL publique : `/fr/mag/<silo>/<slug>`. Dans le contenu, les liens internes s'écrivent sans `/fr` : `/mag/entreprises/mon-article`, `/glossaire/soft-skills`, `/entreprises`, `/entreprises/demo`, `/candidats`. Ces adresses restent valables jusqu'à la mise en ligne de la refonte ; les redirections 301 prennent ensuite le relais (`/entreprises` vers la home, `/entreprises/demo` vers `/demo`).
 
 ## Frontmatter (contrat avec le site)
 
@@ -15,11 +15,16 @@ description: "Meta description de 155 caractères maximum, qui contient la répo
 date: "2027-01-05"            # date de publication, ISO
 updated: "2027-01-05"         # date de dernière vraie modification (champ à brancher dans lib/blog.ts)
 author: "Maxime Noguès"       # ou "Stéphanie Noguès"
-authorSlug: "maxime-nogues"   # obligatoire : maxime-nogues ou stephanie-nogues
+authorSlug: "maxime-nogues"   # obligatoire : sert à afficher la photo, le rôle et le LinkedIn ; il n'y a pas de page auteur dans la refonte
 tags: ["Recrutement PME", "Fiche de poste"]
 image: "/og-mag-entreprises.png"   # ou /og-mag-candidats.png
 published: true
 targetQuery: "requête principale visée"
+tldr:                          # encadré « L'essentiel » de la refonte, 3 points
+  - "Premier point à retenir."
+  - "Deuxième point."
+  - "Troisième point."
+relatedProduct: "profil-360-hiron"   # page fonctionnalité liée
 faq:
   - question: "Question réellement posée ?"
     answer: "Réponse autonome de 2 à 4 phrases."
@@ -38,7 +43,7 @@ Choix de l'auteur : Maxime Noguès pour le produit, l'IA, la conformité, la tec
 6. **3 à 5 liens internes** : la page pilier du silo, 1 page produit, 2 articles ou termes du glossaire existants. Vérifier chaque lien avec `node scripts/check-content-links.mjs`.
 7. **Section `## Sources`** en fin d'article : liste des pages consultées, avec leur date de consultation.
 8. **FAQ** : 4 à 6 questions dans le frontmatter (pas de FAQ en double dans le corps).
-9. **CTA final** adapté : entreprises → « Réserver une démo de 30 min » (`/entreprises/demo`) ; candidats → « Créer mon profil » (`/candidats`).
+9. **CTA final** adapté : entreprises → « Réserver une démo de 30 min » (`/entreprises/demo`) ; candidats → « Créer votre profil » (`/candidats`).
 
 ## Longueurs
 
@@ -50,7 +55,10 @@ Choix de l'auteur : Maxime Noguès pour le produit, l'IA, la conformité, la tec
 
 - [ ] Toutes les règles de `socle-et-discours.md` respectées (relire la section 3 point par point).
 - [ ] Aucun chiffre interdit ; chaque chiffre sourcé en lien.
-- [ ] Aucun terme interdit : agent, algorithme Hiron, test, Jung, hébergé en France, Zéro friction, pour en échanger, tiret cadratin, nom de client.
+- [ ] Vouvoiement partout, silo candidats compris. Rédaction inclusive (jamais « le dirigeant »).
+- [ ] Aucun terme interdit : agent, algorithme Hiron, test, Jung, Big Five, hébergé en France, Zéro friction, pour en échanger, tiret cadratin, nom de client, 11 dimensions, « avant de postuler » seul.
+- [ ] `node scripts/check-discours.mjs <fichier>` passe.
+- [ ] Aucune Pull Request ouverte ne traite déjà ce sujet (`gh api 'repos/maxngs/website-unknown/pulls?state=open'`).
 - [ ] Le slug n'existe pas déjà, et aucun article existant ne vise le même `targetQuery` (pas de cannibalisation : chercher dans `content/mag`).
 - [ ] `node scripts/check-content-links.mjs` passe.
 - [ ] Title ≤ 60 caractères, description ≤ 155 caractères.

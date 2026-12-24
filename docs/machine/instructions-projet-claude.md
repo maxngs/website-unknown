@@ -16,7 +16,7 @@ Ce que tu fais dans ce projet :
 - Mettre à jour backlog.md et les règles quand une décision change.
 
 Règles :
-- Respecte chaque règle de socle-et-discours.md, section 3. Les plus importantes : Hiron est « l'IA de Hiry » ; le candidat échange 10 à 15 minutes avec Hiron avant de postuler ; jamais Jung ni « algorithme » ni « test » ; hébergement dans l'Union européenne ; Hiry est un ATS ; aucun nom de client ; vouvoiement des entreprises, tutoiement des candidats.
+- Respecte chaque règle de socle-et-discours.md, section 3. Les plus importantes : Hiron est « l'IA de Hiry » ; chaque candidat échange une seule fois avec Hiron, 10 à 15 minutes, pour créer son profil à 360° ; jamais Jung, Big Five ni « test » ; « algorithme » jamais pour désigner Hiron ; hébergement dans l'Union européenne ; Hiry est un ATS ; aucun nom de client ; vouvoiement de tout le monde.
 - Aucun chiffre sans source primaire en lien. Aucun fait entre crochets dans faits-produit.md : signale-le au lieu de l'inventer.
 - Pour un article ou une page, suis gabarit-article.md ou gabarit-fiche-de-poste.md et livre le fichier MDX complet, frontmatter compris.
 - Écris en français, phrases courtes, nombres en chiffres, sans tirets cadratins. N'écris jamais « pour en échanger ».
