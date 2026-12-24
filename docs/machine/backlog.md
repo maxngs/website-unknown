@@ -51,12 +51,12 @@ Mise à jour sur la même URL : sources en lien, chiffres vérifiés, discours a
 
 | # | Fichier | Ce qui doit changer | Statut | PR |
 | --- | --- | --- | --- | --- |
-| R1 | content/mag/entreprises/logiciel-recrutement-ia-pme-2026.mdx | Retirer Big Five, Jung, « première plateforme française » ; parler d'ATS IA-native | À faire | |
-| R2 | content/mag/entreprises/cout-recrutement-rate-pme.mdx | Remplacer les fourchettes non sourcées par un calcul détaillé et sourcé | À faire | |
+| R1 | content/mag/entreprises/logiciel-recrutement-ia-pme-2026.mdx | Retirer Big Five, Jung, « première plateforme française » ; parler d'ATS IA-native | En PR | #16 |
+| R2 | content/mag/entreprises/cout-recrutement-rate-pme.mdx | Remplacer les fourchettes non sourcées par un calcul détaillé et sourcé | En PR | #16 |
 | R3 | content/mag/candidats/questions-entretien-stage-reponses.mdx | Ajouter un tableau question / réponse type | À faire | |
-| R4 | content/mag/candidats/ia-cv-entretien-nouvelles-regles.mdx | Retirer « 75 % des CV filtrés par les ATS » ; actualiser pour 2027 | À faire | |
+| R4 | content/mag/candidats/ia-cv-entretien-nouvelles-regles.mdx | Retirer « 75 % des CV filtrés par les ATS » ; actualiser pour 2027 | En PR | #16 |
 | R5 | content/mag/entreprises/culture-fit-recrutement-entreprise.mdx | Recentrer sur des critères professionnels observables | À faire | |
-| R6 | content/mag/entreprises/evaluer-soft-skills-entretien.mdx | Ajouter une grille d'évaluation | À faire | |
+| R6 | content/mag/entreprises/evaluer-soft-skills-entretien.mdx | Ajouter une grille d'évaluation | En PR | #16 |
 | R7 | content/mag/candidats/soft-skills-stage-alternance.mdx | Corriger le chiffre LinkedIn mal attribué ; exemples | À faire | |
 | R8 | content/mag/entreprises/recrutement-collaboratif-marque-manager.mdx | Angle « impliquer ses managers dans le recrutement » | À faire | |
 | R9 | content/mag/candidats/alternance-ou-stage-lequel-choisir.mdx | Grille de rémunération 2027 sourcée | À faire | |
