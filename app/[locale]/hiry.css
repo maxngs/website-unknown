@@ -99,6 +99,8 @@
    Colonne de lecture unique. Titres en Google Sans, accents serif réservés
    au titre principal et aux citations, comme sur le hub. */
 .hiry-root .mag-prose {
+  /* Enfant de grille : sans cela, un tableau élargit tout l'article sur mobile. */
+  min-width: 0;
   font-size: 16.5px;
   line-height: 1.75;
   color: rgb(15 14 12 / 0.78);
