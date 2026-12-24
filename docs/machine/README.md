@@ -31,12 +31,12 @@ Ce dossier est la source de vérité commune à tout ce qui produit du contenu p
 1. Ouvrir l'aperçu Vercel de la PR.
 2. Lire la section « À vérifier par un humain » de la description.
 3. Vérifier l'angle et 2 ou 3 chiffres au hasard (le lien de source doit porter le chiffre).
-4. Corriger directement dans GitHub si besoin, puis merger. Le site se redéploie seul.
-5. Passer la ligne du backlog en « Publié ».
+4. Valider les PR au fil de l'eau : tant qu'une PR n'est pas mergée, le backlog de main n'est pas à jour.
+5. Corriger directement dans GitHub si besoin, puis merger. Le site se redéploie seul.
+6. Passer la ligne du backlog en « Publié ».
 
 Une PR qui ne convient pas : la fermer avec un commentaire qui dit pourquoi, et ajuster la règle dans socle-et-discours.md ou le gabarit pour que l'erreur ne revienne pas.
 
 ## Ajustements du site nécessaires
 
-- Brancher un champ `updated` du frontmatter dans `lib/blog.ts` (aujourd'hui `dateModified` vient de la date du fichier, d'où la même date sur tous les articles après un déploiement).
 - Ajouter `/mag/entreprises/fiche-de-poste-*` et les futures routes au script `scripts/check-content-links.mjs` si besoin.

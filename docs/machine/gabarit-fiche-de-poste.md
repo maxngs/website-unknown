@@ -23,8 +23,8 @@ Comme le gabarit d'article, avec :
 4. `## Quelles compétences et soft skills rechercher ?` : distinguer clairement les qualifications légalement requises (diplôme, habilitation) des critères de compatibilité.
 5. `## Combien gagne un(e) [métier] ?` : uniquement avec une source datée (Apec, INSEE, France Travail, convention collective). Sinon, omettre la section.
 6. `## 10 questions d'entretien pour recruter un(e) [métier]` : tableau question / ce qu'elle révèle.
-7. `## Ce que le CV ne dit pas d'un(e) [métier]` : 3 signaux observables qu'un CV ne montre pas. Encadré « Ce que fait Hiry » (2 à 3 phrases, lien `/entreprises`).
-8. `## Le métier en chiffres` : données BMO 2026 de France Travail (projets de recrutement, part de recrutements jugés difficiles) avec lien.
+7. `## Ce que le CV ne dit pas d'un(e) [métier]` : 3 choses observables qu'un CV ne montre pas. Encadré « Ce que fait Hiry » (2 à 3 phrases, lien `/entreprises`).
+8. `## Le métier en chiffres` : données BMO 2026 de France Travail avec lien. Attention à la formulation : 43,8 % des **projets de recrutement** sont jugés difficiles (pas « des entreprises »).
 9. `## Sources`.
 10. CTA : « Réserver une démo de 30 min ».
 
@@ -33,3 +33,9 @@ Comme le gabarit d'article, avec :
 Priorité 1 (T1 2027) : commercial (technico-commercial), assistant administratif, assistant RH, comptable, technicien de maintenance, magasinier, développeur web, chargé de communication, assistante de direction, office manager.
 Priorité 2 : chaudronnier, mécanicien automobile, vendeur, préparateur de commandes, cuisinier, serveur, employé polyvalent de restauration, agent d'entretien, conducteur routier, secrétaire.
 Priorité 3 : jusqu'à 100 métiers, à partir de l'outil « Créez votre requête » de BMO (statistiques.francetravail.org/bmo) et des requêtes « fiche de poste [métier] » qui dépassent 100 recherches par mois.
+
+## Règles ajoutées le 24 décembre 2026
+
+- Rattachement : « Direction » ou « Direction commerciale », jamais « Dirigeant ».
+- Fiche ROME : lier la page de France Travail (francetravail.fr ou francetravail.org), pas une copie publiée par un tiers.
+- Encadré « Ce que fait Hiry » : reprendre la formulation de référence du socle (échange unique, 12 dimensions).

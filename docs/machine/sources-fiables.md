@@ -21,7 +21,7 @@ Toujours privilégier la source primaire, avec un lien direct vers la page qui p
 - Chiffres repris de blog en blog sans source primaire (fourchettes « 30 000 à 150 000 € », « 75 % des CV filtrés par les ATS », « 78 % des CV »).
 - Sites d'éditeurs concurrents comme source d'un chiffre de marché.
 - Études sans méthode publiée ou sans année.
-- Toute source qui attribue à Hiry un « algorithme », un « test » ou un hébergement « en France ».
+- Toute source qui attribue à Hiry un « test », des tests de personnalité ou un hébergement « en France ».
 
 ## Concurrents (pour les comparatifs uniquement, faits vérifiés sur leur site et datés)
 
