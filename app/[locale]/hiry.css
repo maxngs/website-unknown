@@ -180,6 +180,18 @@
   padding: 2px 7px;
   font-size: 0.9em;
 }
+/* Modèles à copier (fiches de poste) : le texte va à la ligne */
+.hiry-root .mag-prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgb(15 14 12 / 0.06);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.hiry-root .mag-prose pre code {
+  background: none;
+  padding: 0;
+}
 /* Tableaux : défilent seuls plutôt que de casser la colonne */
 .hiry-root .mag-table-wrap {
   overflow-x: auto;
