@@ -8,9 +8,9 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 
 | # | Silo | Titre de travail | Requête principale | Angle Hiry | Statut | PR |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 | entreprises | Trop de candidatures hors sujet : 7 causes et comment y remédier | trop de candidatures | Le problème n'est pas de trouver des candidats, c'est de trouver les bons | En PR | #12 |
-| A2 | entreprises | L'IA a-t-elle le droit de trier des CV ? Ce que dit la loi | ia trier cv légal | Décision humaine, scores expliqués, AI Act au 2 déc. 2027 | En PR | #12 |
-| A3 | candidats | CV format ATS : 7 erreurs, et ce qu'aucun ATS ne verra | cv format ats | Le CV ne dit pas tout | En PR | #12 |
+| A1 | entreprises | Trop de candidatures hors sujet : 7 causes et comment y remédier | trop de candidatures | Le problème n'est pas de trouver des candidats, c'est de trouver les bons | Publié | #12 |
+| A2 | entreprises | L'IA a-t-elle le droit de trier des CV ? Ce que dit la loi | ia trier cv légal | Décision humaine, scores expliqués, AI Act au 2 déc. 2027 | Publié | #12 |
+| A3 | candidats | CV format ATS : 7 erreurs, et ce qu'aucun ATS ne verra | cv format ats | Le CV ne dit pas tout | Publié | #12 |
 | A4 | entreprises | Logiciel de recrutement gratuit : ce qu'il faut savoir avant de choisir | logiciel de recrutement gratuit | Gratuit ou payant, ce qui compte vraiment (Hiry n'a pas d'offre gratuite ; à partir de 199 € HT par mois) | À faire | |
 | A5 | entreprises | Trier 200 candidatures en 2 heures, avec une grille de tri gratuite | tri de cv, grille de tri de cv | Des profils, pas des CV | À faire | |
 | A6 | candidats | Valoriser 10 ans d'expérience : ce que votre CV ne dit pas | valoriser son expérience cv | Profils de 3 à 15 ans, sans jargon | À faire | |
@@ -29,9 +29,9 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 
 | # | Métier | Requête principale | Statut | PR |
 | --- | --- | --- | --- | --- |
-| F1 | Commercial (technico-commercial) | fiche de poste commercial | En PR | #12 |
-| F2 | Assistant(e) RH | fiche de poste assistant rh | En PR | #12 |
-| F3 | Assistant(e) de direction | fiche de poste assistante de direction | En PR | #12 |
+| F1 | Commercial (technico-commercial) | fiche de poste commercial | Publié | #12 |
+| F2 | Assistant(e) RH | fiche de poste assistant rh | Publié | #12 |
+| F3 | Assistant(e) de direction | fiche de poste assistante de direction | Publié | #12 |
 | F4 | Office manager | office manager fiche de poste | À faire | |
 | F5 | Comptable | fiche de poste comptable | À faire | |
 | F6 | Technicien(ne) de maintenance | fiche de poste technicien de maintenance | À faire | |

@@ -1,99 +1,142 @@
 ---
-title: "EU AI Act et recrutement : comment garantir la conformité de vos algorithmes en 2026"
-description: "Le règlement européen IA classe le recrutement algorithmique en \"haut risque\". Ce que ça change pour votre PME et comment rester conforme."
+title: "AI Act et recrutement : calendrier et obligations 2027"
+description: "Haut risque reporté au 2 décembre 2027, mais des règles déjà en vigueur : ce que l'AI Act demande aux entreprises qui recrutent avec l'IA."
 date: "2026-05-03"
-author: "Hiry"
-tags: ["EU AI Act", "Conformité", "IA recrutement"]
+updated: "2026-12-24"
+author: "Maxime Noguès"
+authorSlug: "maxime-nogues"
+tags: ["AI Act", "Conformité", "IA recrutement"]
 image: "/og-mag-entreprises.png"
 published: true
-targetQuery: "EU AI Act recrutement conformité"
+targetQuery: "ai act recrutement"
+tldr:
+  - "Les obligations des IA à haut risque, dont celles qui servent à recruter, s'appliquent à partir du 2 décembre 2027."
+  - "Tout n'est pas reporté : la reconnaissance des émotions est interdite depuis le 2 février 2025, et la transparence s'applique depuis le 2 août 2026."
+  - "Une entreprise qui utilise un logiciel de recrutement avec IA est « déployeur » : elle a ses propres obligations, distinctes de celles de l'éditeur."
+relatedProduct: "profil-360-hiron"
 faq:
-  - question: "Mon entreprise utilise un logiciel de recrutement classique — suis-je concerné par l'AI Act ?"
-    answer: "Si votre outil intègre une quelconque forme d'IA (tri automatique de CV, scoring, chatbot de pré-qualification, suggestion de candidats), oui. La logique de l'AI Act est fonctionnelle : ce n'est pas la technologie qui compte, c'est l'usage. Un même outil utilisé pour rédiger une newsletter est à risque minimal ; utilisé pour trier des CV, il est à haut risque."
-  - question: "Les entretiens vidéo avec analyse IA sont-ils concernés ?"
-    answer: "Oui, et plus strictement que le reste. L'AI Act interdit explicitement les systèmes de reconnaissance des émotions sur le lieu de travail et dans le cadre du recrutement (Article 5, effectif depuis février 2025). Si votre outil d'entretien vidéo analyse les expressions faciales ou le ton de voix pour évaluer les candidats, il est déjà illégal."
-  - question: "Quelle différence entre RGPD et AI Act pour le recrutement ?"
-    answer: "Le RGPD protège les données personnelles (collecte, traitement, stockage). L'AI Act régule les systèmes d'IA eux-mêmes (transparence, biais, supervision). Les deux s'appliquent simultanément et se complètent. La conformité au RGPD ne dispense pas de la conformité à l'AI Act, et inversement. Hiry est conçu pour respecter les deux cadres nativement."
+  - question: "Quand l'AI Act s'applique-t-il au recrutement ?"
+    answer: "En plusieurs étapes. L'interdiction de la reconnaissance des émotions s'applique depuis le 2 février 2025, et les obligations de transparence depuis le 2 août 2026. Les obligations des systèmes à haut risque, dont font partie les IA de recrutement, s'appliquent à partir du 2 décembre 2027, date fixée par le règlement (UE) 2026/1744."
+  - question: "Tous les logiciels de recrutement avec IA sont-ils à haut risque ?"
+    answer: "Non. Sont visés les systèmes destinés à recruter ou à sélectionner des personnes, par exemple ceux qui filtrent les candidatures ou évaluent les candidats. Un outil limité à une tâche étroite, comme planifier des entretiens, peut en sortir. Dès qu'un système visé par l'annexe III effectue un profilage des personnes, il est toujours à haut risque."
+  - question: "Une PME est-elle concernée par l'AI Act ?"
+    answer: "Oui. Les obligations dépendent de l'usage de l'IA, pas de la taille de l'entreprise. Une PME qui utilise un logiciel de recrutement avec IA est un « déployeur ». Le règlement prévoit toutefois un plafond d'amende plus favorable pour les PME : c'est le montant le plus faible entre le montant fixe et le pourcentage du chiffre d'affaires qui s'applique."
+  - question: "L'analyse des émotions en entretien vidéo est-elle autorisée ?"
+    answer: "Non. L'AI Act interdit depuis le 2 février 2025 les systèmes d'IA qui déduisent les émotions d'une personne sur le lieu de travail, sauf raisons médicales ou de sécurité. Les lignes directrices de la Commission européenne précisent que cette interdiction couvre le processus de recrutement."
+  - question: "Quelle différence entre le RGPD et l'AI Act pour le recrutement ?"
+    answer: "Le RGPD protège les données personnelles et encadre les décisions entièrement automatisées. L'AI Act encadre les systèmes d'IA eux-mêmes : leur conception, leur contrôle et leur utilisation. Les 2 textes s'appliquent en même temps, et respecter l'un ne dispense pas de respecter l'autre."
 ---
 
-**L'intelligence artificielle en recrutement est désormais encadrée par la loi européenne. L'EU AI Act classe les algorithmes de tri de CV, de scoring et de pré-qualification comme des systèmes "haut risque" — avec des obligations strictes de transparence, d'absence de biais et de traçabilité. Pour les PME, c'est une contrainte. Pour celles qui choisissent le bon outil, c'est un avantage concurrentiel.**
+**L'AI Act classe à haut risque les IA qui servent à filtrer des candidatures ou à évaluer des candidats. Leurs obligations s'appliqueront à partir du 2 décembre 2027, et non plus du 2 août 2026. D'autres règles sont déjà en vigueur : l'interdiction de la reconnaissance des émotions et l'obligation de transparence.**
 
-## L'AI Act en bref : une réglementation par les risques
+Le report laisse du temps pour se préparer. Il ne suspend pas tout. Voici ce qui s'applique aujourd'hui, ce qui arrive fin 2027, et ce que votre entreprise peut faire dès maintenant.
 
-### Le premier cadre légal mondial sur l'IA
+## Quel est le calendrier de l'AI Act pour le recrutement ?
 
-Le règlement européen sur l'intelligence artificielle (Règlement UE 2024/1689), dit "AI Act", est entré en vigueur le 1er août 2024. C'est le premier cadre juridique complet au monde qui régule l'IA. Son application est progressive : les interdictions sont effectives depuis février 2025, les obligations sur les modèles d'IA généralistes depuis août 2025, et l'application complète pour les systèmes à haut risque de l'Annexe III est prévue au 2 août 2026 — avec une possible extension au 2 décembre 2027 suite au vote du Digital Omnibus par le Parlement européen en mars 2026.
+Il compte 4 dates à retenir, dont 2 sont déjà passées. L'[article 113 de l'AI Act](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-113) a été modifié par le [règlement (UE) 2026/1744](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX%3A32026R1744) du 8 juillet 2026, dit « omnibus numérique sur l'IA ».
 
-Le principe fondateur de l'AI Act est simple : plus le risque est élevé, plus les obligations sont strictes. Le règlement classe les systèmes d'IA en quatre niveaux.
+| Date | Ce qui s'applique | Statut au 24 décembre 2026 |
+| --- | --- | --- |
+| 2 février 2025 | Pratiques interdites, dont la reconnaissance des émotions au travail ; maîtrise de l'IA par les équipes | En vigueur |
+| 2 août 2026 | Application générale, dont la transparence de l'article 50 | En vigueur |
+| 2 décembre 2027 | Obligations des systèmes à haut risque de l'annexe III, dont le recrutement | À préparer |
+| 2 août 2028 | Obligations des IA à haut risque liées à des produits réglementés | Ne concerne pas les logiciels de recrutement |
 
-Les systèmes à **risque inacceptable** sont purement et simplement interdits : manipulation cognitive, scoring social généralisé, reconnaissance faciale en temps réel dans l'espace public.
+Si vous lisez encore « 2 août 2026 » pour les logiciels de recrutement, la page date d'avant le report.
 
-Les systèmes à **haut risque** — et c'est là que le recrutement entre en jeu — sont autorisés mais soumis à des obligations strictes de conformité.
+## Votre logiciel de recrutement est-il à haut risque ?
 
-Les systèmes à **risque limité** doivent respecter des obligations de transparence (informer l'utilisateur qu'il interagit avec une IA).
+Probablement oui, s'il aide à choisir des candidats. L'annexe III de l'AI Act vise les systèmes d'IA destinés au recrutement ou à la sélection, en particulier pour publier des offres ciblées, analyser et filtrer les candidatures et évaluer les candidats. C'est donc l'usage qui compte, pas le nom du logiciel.
 
-Les systèmes à **risque minimal** (filtres anti-spam, correcteurs orthographiques) n'ont aucune obligation spécifique.
+Le service d'assistance de la Commission européenne publie [des exemples pour l'emploi](https://ai-act-service-desk.ec.europa.eu/en/employment-0). Ils sont indicatifs, mais utiles pour situer vos outils.
 
-### Pourquoi le recrutement est classé "haut risque"
+| Usage de l'IA | Classement indiqué par la Commission |
+| --- | --- |
+| Comparer des candidats à une offre et les classer | Haut risque |
+| Noter les réponses des candidats pour décider qui sera reçu | Haut risque |
+| Cibler une offre d'emploi sur les réseaux sociaux | Haut risque |
+| Repérer les formulations non inclusives dans une offre | Pas à haut risque |
+| Planifier des entretiens | Pas à haut risque |
+| Envoyer un accusé de réception personnalisé | Pas à haut risque |
 
-L'Annexe III du règlement liste huit domaines considérés à haut risque. Le quatrième domaine est explicitement : "Emploi, gestion des travailleurs et accès à l'activité indépendante". Cela inclut les systèmes d'IA utilisés pour publier des offres d'emploi, filtrer des candidatures, évaluer des candidats, prendre des décisions de promotion ou de licenciement.
+Une exception existe pour les tâches étroites ou préparatoires. Elle ne joue jamais si le système effectue un profilage des personnes : il reste alors toujours à haut risque, selon l'[article 6 du règlement](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX%3A02024R1689-20240712).
 
-La logique est imparable : les décisions de recrutement ont un impact profond sur la vie des individus. Un algorithme biaisé qui écarte systématiquement certains profils — femmes, seniors, candidats de quartiers défavorisés — produit des discriminations à grande échelle. L'AI Act impose donc des garde-fous.
+« Haut risque » ne veut pas dire « interdit ». Cela veut dire « autorisé, avec des obligations ». Tout logiciel qui calcule un [score de compatibilité](/glossaire/score-de-compatibilite) entre un candidat et une offre a intérêt à s'y préparer.
 
-## Ce que l'AI Act impose concrètement aux recruteurs
+## Quelles règles de l'AI Act s'appliquent déjà ?
 
-### Transparence algorithmique : informer les candidats
+3 règles vous concernent dès aujourd'hui, sans attendre 2027.
 
-Tout candidat dont le profil est traité par un système d'IA doit en être informé. Il doit savoir qu'un algorithme intervient dans le processus, et comprendre sur quels critères il est évalué. Le "score" ne peut pas être une boîte noire.
+**1. Pas de reconnaissance des émotions.** L'AI Act interdit les systèmes d'IA qui déduisent les émotions d'une personne sur le lieu de travail, sauf pour des raisons médicales ou de sécurité. Les [lignes directrices de la Commission européenne](https://ai-act-service-desk.ec.europa.eu/sites/default/files/2025-12/guide-prohibited_fr_0.pdf) précisent que le recrutement est couvert. Un outil d'entretien vidéo qui prétend lire le stress ou l'enthousiasme sur un visage est donc à écarter.
 
-Pour une PME qui utilise un outil de recrutement IA, cela signifie concrètement : le candidat doit voir que l'IA a été utilisée, et le recruteur doit pouvoir expliquer pourquoi tel profil a été proposé et sur quels critères.
+**2. Dire que c'est une IA.** Selon l'[article 50](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-50), une personne qui échange directement avec une IA doit en être informée, au plus tard au début de l'échange, sauf si c'est évident. L'obligation pèse sur l'éditeur du système. Vérifiez tout de même que l'information apparaît bien dans votre parcours de candidature.
 
-### Absence de biais discriminatoires : prouver la neutralité
+**3. Développer la maîtrise de l'IA.** L'article 4 demande aux éditeurs et aux entreprises utilisatrices de prendre des mesures pour que leurs équipes comprennent les outils d'IA qu'elles utilisent. Le règlement de juillet 2026 l'a assoupli : aucun niveau précis n'est exigé pour chaque personne. Une courte formation sur la lecture des scores est un bon point de départ.
 
-L'un des risques majeurs de l'IA en recrutement est la reproduction — voire l'amplification — des biais humains. Un algorithme entraîné sur des données historiques biaisées (par exemple, des recrutements passés qui favorisaient inconsciemment les hommes) peut perpétuer ces discriminations à l'échelle industrielle.
+Le RGPD et le Code du travail s'appliquent en parallèle. Ce sont eux, et non l'AI Act, qui encadrent aujourd'hui le refus automatique d'une candidature. Nous détaillons ces règles dans [L'IA a-t-elle le droit de trier des CV ?](/mag/entreprises/ia-trier-cv-ce-que-dit-la-loi).
 
-L'AI Act exige des fournisseurs qu'ils documentent les données d'entraînement, testent régulièrement leurs modèles pour détecter les biais, et mettent en place des mesures d'atténuation. C'est une exigence technique, pas un simple engagement de principe.
+## Que devra faire votre entreprise au 2 décembre 2027 ?
 
-### Traçabilité des décisions : documenter le processus
+Elle devra utiliser l'outil correctement, garder la main sur les décisions et informer les personnes. L'AI Act distingue l'éditeur du logiciel, appelé « fournisseur », et l'entreprise qui l'utilise, appelée « déployeur ». Les obligations du déployeur figurent à l'[article 26](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-26).
 
-Chaque décision prise ou influencée par l'IA doit être traçable. Des logs automatiques doivent enregistrer les événements tout au long du cycle de vie du système. En cas de contrôle, l'entreprise (le "déployeur") doit être en mesure de reconstituer le processus de décision.
+| Obligation du déployeur | Ce que cela change dans votre recrutement |
+| --- | --- |
+| Suivre la notice d'utilisation | Demander cette notice à l'éditeur et la transmettre aux personnes qui recrutent |
+| Confier le contrôle à des personnes compétentes et formées | Désigner qui relit les propositions de l'IA et peut les écarter |
+| Surveiller le fonctionnement | Prévenir l'éditeur et l'autorité compétente en cas de risque, et suspendre l'usage |
+| Conserver les journaux au moins 6 mois | Vérifier que l'outil les enregistre et que vous pouvez y accéder |
+| Informer les salariés concernés et leurs représentants | Le faire avant la mise en service |
+| Informer les candidats | Leur dire qu'une IA à haut risque intervient dans la décision |
 
-### Supervision humaine : l'IA recommande, l'humain décide
+L'éditeur a ses propres obligations, plus lourdes : gestion des risques, qualité des données, documentation technique, conception qui permet un contrôle humain.
 
-Point fondamental : l'AI Act n'interdit pas l'IA en recrutement. Il interdit les décisions entièrement automatisées sans intervention humaine. Le candidat ne peut pas être écarté par un algorithme sans qu'un être humain n'ait validé cette décision. L'IA doit rester un outil d'aide à la décision, pas un décideur autonome.
+Le règlement crée aussi un [droit à l'explication](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86). Une personne qui subit une décision défavorable prise à partir d'une IA à haut risque peut demander à l'entreprise quel rôle l'IA a joué et quels ont été les principaux éléments de la décision. Un score que personne ne sait expliquer devient alors un vrai problème.
 
-### Les sanctions en cas de non-conformité
+### Et si votre outil est déjà en service avant cette date ?
 
-Les sanctions prévues sont dissuasives. Jusqu'à 35 millions d'euros ou 7 % du chiffre d'affaires mondial pour les pratiques interdites. Jusqu'à 15 millions d'euros ou 3 % du CA pour les systèmes haut risque non conformes. Et 7,5 millions d'euros ou 1 % du CA pour les manquements de transparence. Même pour une PME, les risques financiers et réputationnels sont considérables.
+Le règlement prévoit un régime particulier. Pour un système mis sur le marché ou en service avant le 2 décembre 2027, les obligations ne s'appliquent que si sa conception change ensuite de façon importante. Mieux vaut ne pas bâtir votre plan dessus : un logiciel en ligne évolue en permanence, et le RGPD s'applique dans tous les cas.
 
-## Les risques pour les PME qui ne se conforment pas
+## Quelles sanctions prévoit l'AI Act ?
 
-### L'ignorance n'est pas une défense
+Les plafonds vont de 7,5 à 35 millions d'euros selon le manquement, avec une règle plus douce pour les PME et les petites ETI. Ils sont fixés par l'[article 99](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99), et chaque État membre définit ses propres règles dans ces limites.
 
-Beaucoup de PME utilisent déjà l'IA dans leur recrutement sans le savoir : des outils de tri de CV intégrés aux job boards, des chatbots de pré-qualification, des systèmes de scoring. L'AI Act impose à chaque entreprise d'inventorier ses systèmes d'IA et de les classifier. "On ne savait pas que c'était de l'IA" ne sera pas recevable.
+| Manquement | Plafond |
+| --- | --- |
+| Pratique interdite, comme la reconnaissance des émotions | 35 millions d'euros ou 7 % du chiffre d'affaires mondial |
+| Obligations des éditeurs et des déployeurs, transparence | 15 millions d'euros ou 3 % |
+| Informations inexactes données aux autorités | 7,5 millions d'euros ou 1 % |
 
-L'article 4 du règlement, applicable depuis février 2025, impose déjà que tous les personnels travaillant avec des systèmes d'IA disposent d'un niveau suffisant de maîtrise. C'est une obligation de formation documentée.
+En règle générale, c'est le montant le plus élevé des 2 qui s'applique. **Pour une PME, c'est le plus faible.** Depuis le règlement de juillet 2026, les petites entreprises de taille intermédiaire en bénéficient aussi, sauf pour les pratiques interdites. Une PME qui réalise 10 millions d'euros de chiffre d'affaires et manque à ses obligations de déployeur risque donc au maximum 300 000 euros (3 % de 10 millions), et non 15 millions.
 
-### Le risque réputationnel est immédiat
+## Comment se préparer dès maintenant ?
 
-Avant même les sanctions financières, un scandale de discrimination algorithmique en recrutement peut détruire une [marque employeur](/glossaire/marque-employeur) construite pendant des années. À l'ère des réseaux sociaux, un candidat discriminé par un algorithme opaque peut générer une crise de réputation en quelques heures.
+En 5 étapes, qui demandent surtout de l'organisation.
 
-## Comment Hiry intègre la conformité dès la conception
+1. **Listez vos outils.** Notez ceux qui utilisent l'IA dans votre recrutement, y compris les fonctions activées par défaut dans un logiciel ou sur un jobboard.
+2. **Classez chaque usage.** Aide-t-il à choisir des candidats ? Si oui, considérez-le comme à haut risque.
+3. **Interrogez vos éditeurs.** Demandez par écrit ce qu'ils préparent pour le 2 décembre 2027, comment un score est expliqué et combien de temps les journaux sont conservés.
+4. **Désignez les personnes qui décident.** Elles doivent avoir le temps de relire, comprendre le score et pouvoir s'en écarter.
+5. **Mettez à jour votre information.** Vos offres et votre page de candidature doivent dire simplement où l'IA intervient.
 
-### Privacy by Design et Ethics by Design
+La 3e étape est la plus révélatrice. Un éditeur qui a travaillé le sujet répond vite, et par écrit.
 
-Hiry a intégré les exigences de l'AI Act dès la conception de son algorithme, bien avant l'entrée en application du règlement. C'est ce qu'on appelle le "Privacy by Design" (conformité RGPD native) et l'"Ethics by Design" (conformité éthique native).
+> **Ce que fait Hiry**
+>
+> Hiry est un [ATS IA-native](/glossaire/ats-ia-native) français pour les PME et ETI, conçu pour l'AI Act dès le premier jour. Chaque candidat échange une seule fois avec Hiron, l'IA de Hiry, pendant 10 à 15 minutes, pour créer son profil à 360°, sans aucune analyse des émotions ni du ton de la voix. Le score est expliqué sur 12 dimensions, toutes les candidatures restent accessibles, les étapes sont tracées et la décision est toujours humaine. [Découvrir Hiry pour les entreprises](/entreprises).
 
-Concrètement, cela signifie trois choses. Les modèles psychométriques utilisés par Hiron ([Big Five](/glossaire/big-five-personnalite) et Jung) sont des standards scientifiques validés par plus de 50 000 études publiées — pas des modèles propriétaires opaques. Les données d'évaluation ne portent sur aucun critère protégé (origine, genre, âge, handicap). Et le système est conçu pour évaluer l'adéquation comportementale et culturelle, pas pour classer des individus.
+## Sources
 
-### Un scoring transparent et explicable
+Pages consultées le 24 décembre 2026 :
 
-Chaque score de [matching IA](/glossaire/matching-ia) généré par Hiron est explicable. Le recruteur voit sur quels critères comportementaux le score repose, quels traits de personnalité du candidat correspondent au profil culturel de l'entreprise, et quels éléments créent un écart. Il n'y a pas de boîte noire.
+- EUR-Lex, [Règlement (UE) 2026/1744 du 8 juillet 2026 (omnibus numérique sur l'IA)](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX%3A32026R1744).
+- EUR-Lex, [Règlement (UE) 2024/1689 (AI Act), texte consolidé](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX%3A02024R1689-20240712), articles 5 et 6 et annexe III.
+- Commission européenne, AI Act Service Desk : [article 26](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-26), [article 50](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-50), [article 86](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86), [article 99](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99) et [article 113](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-113).
+- Commission européenne, [exemples de classement pour l'emploi](https://ai-act-service-desk.ec.europa.eu/en/employment-0) (en anglais).
+- Commission européenne, [L'omnibus de l'IA entre en vigueur](https://digital-strategy.ec.europa.eu/fr/news/ai-omnibus-enters-force).
+- Commission européenne, [Lignes directrices sur les pratiques interdites](https://ai-act-service-desk.ec.europa.eu/sites/default/files/2025-12/guide-prohibited_fr_0.pdf).
 
-Cette transparence n'est pas seulement conforme à l'AI Act — elle est utile. Un recruteur qui comprend pourquoi un profil est recommandé prend de meilleures décisions. Un candidat qui comprend sur quoi il est évalué vit une meilleure expérience. La conformité devient un argument de confiance.
+Cet article donne une information générale. Il ne remplace pas l'avis d'un avocat sur votre situation.
 
-### Aucune décision automatisée sans validation humaine
+## Recrutez avec une IA qui explique ses propositions
 
-Sur Hiry, l'IA propose des profils matchés. Elle ne décide jamais seule. Le recruteur reçoit une shortlist avec des scores de compatibilité, et c'est lui qui choisit de contacter, d'interviewer et de recruter. Cette architecture respecte nativement l'exigence de supervision humaine de l'AI Act.
-
-Le détail de cette approche, des scores expliqués à la décision toujours humaine, est présenté sur [notre page dédiée aux entreprises](/entreprises#humain).
+Vous voulez voir un score expliqué et une décision qui reste la vôtre ? [Réserver une démo de 30 min](https://hiry.fr/fr/entreprises/demo).
