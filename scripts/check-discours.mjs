@@ -23,7 +23,7 @@ const RULES = [
   ["Hiry est un ATS", /hiry n'est pas un ats/giu],
   ["Fournisseur d'IA cité", w("vertex ai|gemini|modèles de google")],
   ["Tiret cadratin", /—/gu],
-  ["Tutoiement", w("tu|ton|ta|tes|toi")],
+  ["Tutoiement", w("tu|ton(?! de )|ta|tes|toi")],
   ["Masculin seul", w("le dirigeant|les dirigeants|du dirigeant|au dirigeant")],
   ["Titre : 60 caractères maximum", null, (fm) => (fm.match(/^title: *"?(.*?)"?$/m)?.[1] ?? "").length > 60],
   ["Description : 155 caractères maximum", null, (fm) => (fm.match(/^description: *"?(.*?)"?$/m)?.[1] ?? "").length > 155],
