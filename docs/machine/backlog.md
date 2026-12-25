@@ -32,7 +32,7 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | F1 | Commercial (technico-commercial) | fiche de poste commercial | Publié | #12 |
 | F2 | Assistant(e) RH | fiche de poste assistant rh | Publié | #12 |
 | F3 | Assistant(e) de direction | fiche de poste assistante de direction | Publié | #12 |
-| F4 | Office manager | office manager fiche de poste | À faire | |
+| F4 | Office manager | office manager fiche de poste | En PR | |
 | F5 | Comptable | fiche de poste comptable | À faire | |
 | F6 | Technicien(ne) de maintenance | fiche de poste technicien de maintenance | À faire | |
 | F7 | Développeur web | fiche de poste développeur web | À faire | |
