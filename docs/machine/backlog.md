@@ -11,7 +11,7 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | A1 | entreprises | Trop de candidatures hors sujet : 7 causes et comment y remédier | trop de candidatures | Le problème n'est pas de trouver des candidats, c'est de trouver les bons | Publié | #12 |
 | A2 | entreprises | L'IA a-t-elle le droit de trier des CV ? Ce que dit la loi | ia trier cv légal | Décision humaine, scores expliqués, AI Act au 2 déc. 2027 | Publié | #12 |
 | A3 | candidats | CV format ATS : 7 erreurs, et ce qu'aucun ATS ne verra | cv format ats | Le CV ne dit pas tout | Publié | #12 |
-| A4 | entreprises | Logiciel de recrutement gratuit : ce qu'il faut savoir avant de choisir | logiciel de recrutement gratuit | Gratuit ou payant, ce qui compte vraiment (Hiry n'a pas d'offre gratuite ; à partir de 199 € HT par mois) | À faire | |
+| A4 | entreprises | Logiciel de recrutement gratuit : ce qu'il faut savoir avant de choisir | logiciel de recrutement gratuit | Gratuit ou payant, ce qui compte vraiment (Hiry n'a pas d'offre gratuite ; à partir de 199 € HT par mois) | En PR | |
 | A5 | entreprises | Trier 200 candidatures en 2 heures, avec une grille de tri gratuite | tri de cv, grille de tri de cv | Des profils, pas des CV | À faire | |
 | A6 | candidats | Valoriser 10 ans d'expérience : ce que votre CV ne dit pas | valoriser son expérience cv | Profils de 3 à 15 ans, sans jargon | À faire | |
 | A7 | entreprises | Qu'est-ce qu'un ATS ? Définition, fonctions et critères de choix | ats recrutement, ats définition | Ce qu'un ATS IA-native change | À faire | |
