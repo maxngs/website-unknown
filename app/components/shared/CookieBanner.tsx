@@ -1,15 +1,16 @@
 // ============================================================
 // app/components/shared/CookieBanner.tsx
 // Bannière RGPD cookies — Analytics + Publicité (Meta Ads)
-// Habillage v3 (charte encre / ivoire / cyan) — cf. app/[locale]/hiry.css
+// Styles : .cookie-banner, app/site.css
 // ============================================================
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import Link from "../hiry/Link";
-import { LEGAL } from "../hiry/links";
+import Link from "next/link";
+import { ROUTES } from "@/lib/site/navigation";
 import { grantConsent, denyConsent } from "./GoogleTagManager";
+import { CONSENT_EVENT } from "./useCookieConsent";
 
 // ============================================================
 // COOKIE HELPERS
@@ -17,13 +18,11 @@ import { grantConsent, denyConsent } from "./GoogleTagManager";
 const COOKIE_NAME = "cookie-consent";
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
-function getCookie(name: string): string | null {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie.match(
-    new RegExp("(^| )" + name + "=([^;]+)")
-  );
-  return match ? decodeURIComponent(match[2]) : null;
-}
+const subscribe = (onChange: () => void) => {
+  window.addEventListener(CONSENT_EVENT, onChange);
+  return () => window.removeEventListener(CONSENT_EVENT, onChange);
+};
+const hasChoice = () => new RegExp(`(?:^|;\\s*)${COOKIE_NAME}=[^;]`).test(document.cookie);
 
 function setCookie(name: string, value: string, maxAge: number) {
   document.cookie = `${name}=${encodeURIComponent(
@@ -36,33 +35,22 @@ function setCookie(name: string, value: string, maxAge: number) {
 // ============================================================
 export default function CookieBanner() {
   const t = useTranslations("cookies");
-  const [visible, setVisible] = useState(false);
+  // Sans choix enregistré, le bandeau s'affiche. Jamais dans le HTML du serveur.
+  const chosen = useSyncExternalStore(subscribe, hasChoice, () => true);
   // Sortie en CSS : on garde la carte montée le temps du fondu.
   const [closing, setClosing] = useState(false);
 
-  useEffect(() => {
-    const consent = getCookie(COOKIE_NAME);
-    if (!consent) {
-      setVisible(true);
-    } else if (consent === "accepted") {
-      // Le consentement est déjà restauré par le script beforeInteractive
-      // dans GoogleTagManager.tsx, donc pas besoin de rappeler grantConsent() ici.
-      // On le garde en fallback au cas où.
-      grantConsent();
-    }
-  }, []);
-
   const dismiss = () => {
     setClosing(true);
-    setTimeout(() => setVisible(false), 260);
+    setTimeout(() => setClosing(false), 260);
   };
 
   const handleAccept = () => {
     setCookie(COOKIE_NAME, "accepted", COOKIE_MAX_AGE);
     grantConsent();
-    // Signal au composant MicrosoftClarity (et tout autre listener) que le consent a changé
+    // Signal à GTM et à Clarity (useCookieConsent) : ils se chargent maintenant.
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("cookie-consent-changed"));
+      window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
     }
     dismiss();
   };
@@ -71,12 +59,12 @@ export default function CookieBanner() {
     setCookie(COOKIE_NAME, "rejected", COOKIE_MAX_AGE);
     denyConsent();
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("cookie-consent-changed"));
+      window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
     }
     dismiss();
   };
 
-  if (!visible) return null;
+  if (chosen && !closing) return null;
 
   return (
     <div
@@ -88,7 +76,7 @@ export default function CookieBanner() {
         <h2>{t("title")}</h2>
         <p>
           {t("text")}{" "}
-          <Link href={LEGAL.privacy}>{t("privacy")}</Link>
+          <Link href={ROUTES.confidentialite}>{t("privacy")}</Link>
         </p>
       </div>
 

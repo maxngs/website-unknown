@@ -5,8 +5,9 @@
 //
 // Les dépendances sont injectables pour les tests (lib/leads/*.test.ts).
 // ============================================================
+import type { ZodError } from "zod";
 import { sendMetaEvent } from "@/lib/meta-capi";
-import { demoRequestSchema, toFieldErrors, type DemoRequest, type FieldErrors } from "./schema";
+import { demoRequestSchema, toFieldErrors, type Lead, type FieldErrors } from "./schema";
 import { isRateLimited } from "./rateLimit";
 import { upsertHubspotContact } from "./hubspot";
 import { appendToSheet } from "./sheets";
@@ -42,15 +43,15 @@ export type SubmitMeta = {
 type Outcome = "ok" | "partial" | "skipped";
 
 export type LeadDeps = {
-  hubspot: (lead: DemoRequest) => Promise<Outcome>;
-  sheet: (lead: DemoRequest) => Promise<Outcome>;
-  notifyTeam: (lead: DemoRequest, hubspot: string) => Promise<Outcome>;
-  confirmProspect: (lead: DemoRequest, booking?: string) => Promise<Outcome>;
-  trackLead: (lead: DemoRequest, ctx: RequestContext) => Promise<unknown>;
+  hubspot: (lead: Lead) => Promise<Outcome>;
+  sheet: (lead: Lead) => Promise<Outcome>;
+  notifyTeam: (lead: Lead, hubspot: string) => Promise<Outcome>;
+  confirmProspect: (lead: Lead, booking?: string) => Promise<Outcome>;
+  trackLead: (lead: Lead, ctx: RequestContext) => Promise<unknown>;
   env: { bookingUrl?: string };
 };
 
-const recipients = () =>
+export const recipients = () =>
   (process.env.LEADS_NOTIFY_TO ?? "")
     .split(",")
     .map((s) => s.trim())
@@ -94,12 +95,31 @@ export const defaultDeps: LeadDeps = {
   env: { bookingUrl: process.env.NEXT_PUBLIC_DEMO_BOOKING_URL || undefined },
 };
 
+/** Schéma qui valide l'entrée et la ramène au format commun `Lead`. */
+export type LeadParser = {
+  safeParse: (
+    input: unknown
+  ) => { success: true; data: Lead } | { success: false; error: ZodError };
+};
+
+export type ProcessOptions = {
+  /** Par défaut, le schéma de l'ancien formulaire (/entreprises). */
+  schema?: LeadParser;
+  /**
+   * E-mail « choisissez votre créneau » au prospect. Le nouveau site le
+   * désactive : le créneau se réserve sur la page, à l'étape suivante.
+   */
+  confirmProspect?: boolean;
+};
+
 export async function processDemoRequest(
   input: unknown,
   meta: SubmitMeta,
   ctx: RequestContext,
-  deps: LeadDeps = defaultDeps
+  deps: LeadDeps = defaultDeps,
+  options: ProcessOptions = {}
 ): Promise<DemoResult> {
+  const { schema = demoRequestSchema, confirmProspect = true } = options;
   const now = ctx.now ?? Date.now();
 
   // Robots : on répond « succès » sans rien envoyer, pour ne pas les renseigner.
@@ -110,7 +130,7 @@ export async function processDemoRequest(
     return { ok: false, error: "rate_limited" };
   }
 
-  const parsed = demoRequestSchema.safeParse(input);
+  const parsed = schema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, error: "invalid", fieldErrors: toFieldErrors(parsed.error) };
   }
@@ -133,7 +153,7 @@ export async function processDemoRequest(
     hubspotP,
     deps.sheet(lead),
     hubspotLabel.then((label) => deps.notifyTeam(lead, label)),
-    deps.confirmProspect(lead, booking),
+    confirmProspect ? deps.confirmProspect(lead, booking) : Promise.resolve("skipped" as const),
     ctx.marketingConsent ? deps.trackLead(lead, ctx) : Promise.resolve("skipped"),
   ]);
 

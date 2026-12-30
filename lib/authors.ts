@@ -18,8 +18,6 @@ export interface Author {
   linkedin?: string;
   /** Email pro pour contact direct. */
   email?: string;
-  /** URL canonique du profil sur le site. */
-  url?: string;
   /** Formations / écoles d'origine (alumni). */
   education?: string[];
   /** Entreprises notables précédentes. */
@@ -35,7 +33,6 @@ export const AUTHORS: Record<AuthorSlug, Author> = {
     avatar: "/avatars/maxime-nogues.jpg",
     linkedin: "https://www.linkedin.com/in/maximenogues/",
     email: "maxime.nogues@hiry.fr",
-    url: "/auteur/maxime-nogues",
     education: ["Le Wagon", "Master Paris School of Business (PSB)"],
   },
   "stephanie-nogues": {
@@ -46,7 +43,6 @@ export const AUTHORS: Record<AuthorSlug, Author> = {
     avatar: "/avatars/stephanie-nogues.jpg",
     linkedin: "https://www.linkedin.com/in/stephanienogues/",
     email: "stephanie.nogues@hiry.fr",
-    url: "/auteur/stephanie-nogues",
     education: ["ESCP Business School"],
     worksHistory: ["Partenariats stratégiques avec les géants de la Tech"],
   },

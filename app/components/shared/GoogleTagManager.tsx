@@ -1,15 +1,20 @@
 // ============================================================
 // app/components/shared/GoogleTagManager.tsx
 // GTM + Consent Mode v2 — Analytics + Ads (Meta, Google Ads…)
-// FIX: Consent restoration avant le chargement de GTM
+// GTM n'est chargé qu'après « Accepter » dans le bandeau cookies. Sans cela,
+// Consent Mode envoie quand même des pages vues sans cookie à Google, ce que
+// la politique de confidentialité (article 12.2) exclut. Pas de variante
+// <noscript> : sans JavaScript, aucun consentement ne peut être donné.
 // ============================================================
 "use client";
 
 import Script from "next/script";
+import { useCookieConsent } from "./useCookieConsent";
 
 const GTM_ID = "GTM-W2CMZ3PZ";
 
 export function GoogleTagManagerHead() {
+  const consent = useCookieConsent();
   return (
     <>
       {/* 1. Consent Mode v2 — défaut : tout refusé */}
@@ -56,34 +61,23 @@ export function GoogleTagManagerHead() {
         }}
       />
 
-      {/* 3. GTM Script */}
-      <Script
-        id="gtm-script"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
+      {/* 3. GTM, avec consentement seulement */}
+      {consent && (
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','${GTM_ID}');
           `,
-        }}
-      />
+          }}
+        />
+      )}
     </>
-  );
-}
-
-export function GoogleTagManagerNoScript() {
-  return (
-    <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-        height="0"
-        width="0"
-        style={{ display: "none", visibility: "hidden" }}
-      />
-    </noscript>
   );
 }
 

@@ -1,6 +1,6 @@
 // app/robots.ts
 // Politique d'accès des crawlers — généralistes + bots IA explicitement autorisés.
-// Cf. https://hiry.fr/llms.txt pour les directives d'usage destinées aux LLMs.
+// Présentation du site pour les IA : app/llms.txt/route.ts.
 import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://hiry.fr";
@@ -12,6 +12,8 @@ const AI_BOTS = [
   "ChatGPT-User", // ChatGPT browsing en temps réel
   "OAI-SearchBot", // OpenAI search
   "ClaudeBot", // Anthropic (Claude training)
+  "Claude-User", // Claude, pages ouvertes à la demande
+  "Claude-SearchBot", // Claude, recherche
   "Anthropic-AI", // Ancien crawler Anthropic
   "PerplexityBot", // Perplexity AI
   "Perplexity-User", // Perplexity browsing

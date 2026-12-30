@@ -4,8 +4,9 @@ La requête « fiche de poste » dépasse 10 000 recherches par mois avec une di
 
 ## Emplacement
 
-- En attendant le gabarit `/fr/recruter/[métier]` de la refonte : `content/mag/entreprises/fiche-de-poste-<metier>.mdx`.
-- Après la refonte : déplacement vers `/fr/recruter/<metier>` avec redirection 301.
+- Fichier : `content/mag/entreprises/fiche-de-poste-<metier>.mdx`.
+- URL publique : `/fr/recruter/<metier>` (créée automatiquement à partir du fichier). Dans le contenu, un lien vers une fiche s'écrit `/recruter/<metier>`.
+- Le modèle à copier (bloc de code) sert aussi au fichier .docx proposé sur la page : garder la forme « Champ : valeur », puis des listes.
 
 ## Frontmatter
 
@@ -23,7 +24,7 @@ Comme le gabarit d'article, avec :
 4. `## Quelles compétences et soft skills rechercher ?` : distinguer clairement les qualifications légalement requises (diplôme, habilitation) des critères de compatibilité.
 5. `## Combien gagne un(e) [métier] ?` : uniquement avec une source datée (Apec, INSEE, France Travail, convention collective). Sinon, omettre la section.
 6. `## 10 questions d'entretien pour recruter un(e) [métier]` : tableau question / ce qu'elle révèle.
-7. `## Ce que le CV ne dit pas d'un(e) [métier]` : 3 choses observables qu'un CV ne montre pas. Encadré « Ce que fait Hiry » (2 à 3 phrases, lien `/entreprises`).
+7. `## Ce que le CV ne dit pas d'un(e) [métier]` : 3 choses observables qu'un CV ne montre pas. Encadré « Ce que fait Hiry » (2 à 3 phrases, lien `/`).
 8. `## Le métier en chiffres` : données BMO 2026 de France Travail avec lien. Attention à la formulation : 43,8 % des **projets de recrutement** sont jugés difficiles (pas « des entreprises »).
 9. `## Sources`.
 10. CTA : « Réserver une démo de 30 min ».
