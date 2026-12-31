@@ -57,9 +57,11 @@ export function hubspotFailure(e: unknown): string {
   const cause =
     status === "401" || status === "403"
       ? ` (${status}, jeton HUBSPOT_ACCESS_TOKEN refusé : le renouveler dans Vercel)`
-      : status
-        ? ` (erreur ${status})`
-        : "";
+      : status === "402"
+        ? " (402, limite de contacts HubSpot atteinte : supprimer des contacts ou changer de forfait)"
+        : status
+          ? ` (erreur ${status})`
+          : "";
   return `ÉCHEC : créer le contact à la main${cause}`;
 }
 

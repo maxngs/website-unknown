@@ -98,19 +98,25 @@ async function call(
   });
 }
 
-/** Crée le contact ; s'il existe déjà (409), le met à jour par email. */
+/**
+ * Crée le contact ; s'il existe déjà (409), le met à jour par email.
+ * Compte plein (402, limite de contacts du forfait) : HubSpot refuse la
+ * création avant de regarder l'e-mail, la fiche existe peut-être déjà.
+ */
 async function upsert(token: string, email: string, properties: Properties, isLead = true) {
   const created = await call(token, API, "POST", {
     ...properties,
     ...(isLead ? { lifecyclestage: "lead" } : {}),
   });
-  if (created.status !== 409) return created;
-  return call(
+  if (created.status !== 409 && created.status !== 402) return created;
+  const updated = await call(
     token,
     `${API}/${encodeURIComponent(email)}?idProperty=email`,
     "PATCH",
     properties
   );
+  // Pas de fiche à mettre à jour : la vraie cause reste la limite.
+  return created.status === 402 && updated.status === 404 ? created : updated;
 }
 
 /** Formulaire de contact : propriétés standard, étape « lead » si demandé. */

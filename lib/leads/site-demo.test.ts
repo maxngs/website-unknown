@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { siteDemoLeadSchema, siteDemoSchema, toFieldErrors } from "./schema";
 import { segmentFromTaille } from "./options";
-import { toHubspotProperties } from "./hubspot";
+import { createOrUpdateContact, toHubspotProperties } from "./hubspot";
 import { toSheetRow } from "./sheets";
 import { internalNotification } from "./email";
 import { LEAD_LABELS_FR } from "./labels";
@@ -141,5 +141,26 @@ describe("hubspotFailure", () => {
     expect(hubspotFailure(new Error("HubSpot 401: {}"))).toContain("HUBSPOT_ACCESS_TOKEN");
     expect(hubspotFailure(new Error("HubSpot 400: {}"))).toContain("erreur 400");
     expect(hubspotFailure(new Error("réseau"))).toBe("ÉCHEC : créer le contact à la main");
+  });
+});
+
+describe("HubSpot plein (402)", () => {
+  const reply = (status: number) => new Response("{}", { status });
+  const run = async (...statuses: number[]) => {
+    const f = vi.fn<typeof fetch>();
+    for (const st of statuses) f.mockResolvedValueOnce(reply(st));
+    vi.stubGlobal("fetch", f);
+    try {
+      return await createOrUpdateContact({ email: "a@b.fr" }, true, "jeton");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  };
+  it("met à jour la fiche qui existe déjà", async () => {
+    await expect(run(402, 200)).resolves.toBe("ok");
+  });
+  it("garde la limite comme cause si la fiche n'existe pas", async () => {
+    await expect(run(402, 404)).rejects.toThrow("HubSpot 402");
+    expect(hubspotFailure(new Error("HubSpot 402: {}"))).toContain("limite de contacts");
   });
 });
