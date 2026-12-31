@@ -12,7 +12,7 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | A2 | entreprises | L'IA a-t-elle le droit de trier des CV ? Ce que dit la loi | ia trier cv légal | Décision humaine, scores expliqués, AI Act au 2 déc. 2027 | Publié | #12 |
 | A3 | candidats | CV format ATS : 7 erreurs, et ce qu'aucun ATS ne verra | cv format ats | Le CV ne dit pas tout | Publié | #12 |
 | A4 | entreprises | Logiciel de recrutement gratuit : ce qu'il faut savoir avant de choisir | logiciel de recrutement gratuit | Gratuit ou payant, ce qui compte vraiment (Hiry n'a pas d'offre gratuite ; à partir de 199 € HT par mois) | À faire | |
-| A5 | entreprises | Trier 200 candidatures en 2 heures, avec une grille de tri gratuite | tri de cv, grille de tri de cv | Des profils, pas des CV | À faire | |
+| A5 | entreprises | Trier 200 candidatures en 2 heures, avec une grille de tri gratuite | tri de cv, grille de tri de cv | Des profils, pas des CV | En PR | #21 |
 | A6 | candidats | Valoriser 10 ans d'expérience : ce que votre CV ne dit pas | valoriser son expérience cv | Profils de 3 à 15 ans, sans jargon | À faire | |
 | A7 | entreprises | Qu'est-ce qu'un ATS ? Définition, fonctions et critères de choix | ats recrutement, ats définition | Ce qu'un ATS IA-native change | À faire | |
 | A8 | entreprises | Entretien structuré : la méthode pour les PME | entretien structuré | Complément de l'échange avec Hiron | À faire | |
@@ -33,7 +33,7 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | F2 | Assistant(e) RH | fiche de poste assistant rh | Publié | #12 |
 | F3 | Assistant(e) de direction | fiche de poste assistante de direction | Publié | #12 |
 | F4 | Office manager | office manager fiche de poste | En PR | #17 |
-| F5 | Comptable | fiche de poste comptable | À faire | |
+| F5 | Comptable | fiche de poste comptable | En PR | #20 |
 | F6 | Technicien(ne) de maintenance | fiche de poste technicien de maintenance | À faire | |
 | F7 | Développeur web | fiche de poste développeur web | À faire | |
 | F8 | Magasinier | fiche de poste magasinier | À faire | |
@@ -53,14 +53,14 @@ Mise à jour sur la même URL : sources en lien, chiffres vérifiés, discours a
 | --- | --- | --- | --- | --- |
 | R1 | content/mag/entreprises/logiciel-recrutement-ia-pme-2026.mdx | Retirer Big Five, Jung, « première plateforme française » ; parler d'ATS IA-native | En PR | #16 |
 | R2 | content/mag/entreprises/cout-recrutement-rate-pme.mdx | Remplacer les fourchettes non sourcées par un calcul détaillé et sourcé | En PR | #16 |
-| R3 | content/mag/candidats/questions-entretien-stage-reponses.mdx | Ajouter un tableau question / réponse type | À faire | |
+| R3 | content/mag/candidats/questions-entretien-stage-reponses.mdx | Ajouter un tableau question / réponse type | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
 | R4 | content/mag/candidats/ia-cv-entretien-nouvelles-regles.mdx | Retirer « 75 % des CV filtrés par les ATS » ; actualiser pour 2027 | En PR | #16 |
-| R5 | content/mag/entreprises/culture-fit-recrutement-entreprise.mdx | Recentrer sur des critères professionnels observables | À faire | |
+| R5 | content/mag/entreprises/culture-fit-recrutement-entreprise.mdx | Recentrer sur des critères professionnels observables | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
 | R6 | content/mag/entreprises/evaluer-soft-skills-entretien.mdx | Ajouter une grille d'évaluation | En PR | #16 |
-| R7 | content/mag/candidats/soft-skills-stage-alternance.mdx | Corriger le chiffre LinkedIn mal attribué ; exemples | À faire | |
-| R8 | content/mag/entreprises/recrutement-collaboratif-marque-manager.mdx | Angle « impliquer ses managers dans le recrutement » | À faire | |
-| R9 | content/mag/candidats/alternance-ou-stage-lequel-choisir.mdx | Grille de rémunération 2027 sourcée | À faire | |
-| R10 | content/mag/candidats/red-flags-entretien-entreprises-fuir.mdx | Nuancer, sourcer | À faire | |
+| R7 | content/mag/candidats/soft-skills-stage-alternance.mdx | Corriger le chiffre LinkedIn mal attribué ; exemples | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
+| R8 | content/mag/entreprises/recrutement-collaboratif-marque-manager.mdx | Angle « impliquer ses managers dans le recrutement » | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
+| R9 | content/mag/candidats/alternance-ou-stage-lequel-choisir.mdx | Grille de rémunération 2027 sourcée | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
+| R10 | content/mag/candidats/red-flags-entretien-entreprises-fuir.mdx | Nuancer, sourcer | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
 
 Traités à la main en décembre (pas par la machine) : comparatif-ats-pme-2026 (affirme que Hiry n'est pas un ATS), eu-ai-act-conformite-recrutement-2026 (calendrier du règlement 2026/1744), matching-affinitaire-comment-ca-marche, et la purge de Jung, « algorithme Hiron », « test de 7 minutes » et « hébergé en France » dans tout le site.
 

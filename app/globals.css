@@ -1,52 +1,67 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import "./site.css";
 
-/* 1. Définition des animations dans le thème Tailwind v4 */
+/* ================================================================
+   Variables du design system de la refonte 2027
+   Relevées dans Figma (page « Design system ») le 24 décembre 2026.
+   En cas d'écart, Figma fait foi.
+
+   Utilitaires générés : text-atlantic, bg-soft, border-line, rounded-card…
+   ================================================================ */
 @theme {
-  --animate-blob: blob 7s infinite;
+  /* Texte */
+  --color-text: #0e1a24;
+  --color-muted: #5b6b78;
+  --color-faint: #687886;
+  --color-night-muted: #a9b8c4;
+  --color-slate: #4a5463;
 
-  /* ── Design tokens refonte v3 (cf. design-reference/HANDOFF.md §2) ──
-     Additifs : aucun token Tailwind par défaut n'est écrasé.
-     Utilitaires générés : bg-bg, text-ink, bg-cyan, border-blue… */
-  --color-bg: #f7f3ec; /* ivoire */
-  --color-ink: #0f0e0c; /* encre */
-  --color-blue: #0f4b70; /* bleu Hiry, accent principal */
-  --color-blue-2: #14608c;
-  --color-cyan: #c4f8ff; /* pastel candidats */
-  --color-blue-p: #cfe4f2; /* pastel entreprises */
-  --color-green-p: #d6f2e8; /* pastel écoles */
-  --color-green: #1e7a64;
-  --color-card: #ffffff;
-  --color-card-warm: #fdfbf7;
-  --color-dark-card: #1b1916; /* cartes sur fond encre */
+  /* Marque */
+  --color-atlantic: #0f4b70;
+  --color-atlantic-hover: #0b3a57;
+  --color-sky: #c4f8ff;
+  --color-sky-pale: #f0fbff;
+  --color-culture: #2b9ac9;
+  --color-lavender: #ece8ff;
+  --color-violet: #5c45b2;
 
-  /* Les familles de polices sont définies sur .hiry-root (app/[locale]/hiry.css) :
-     elles référencent les variables next/font, qui n'existent que sur cet
-     élément. Une var() imbriquée est résolue là où la variable est DÉCLARÉE,
-     donc les mettre ici (:root) les rendrait invalides. */
-}
+  /* Teintes des aperçus produit (pages Produit) */
+  --color-accent: #e8f4f9;
+  --color-lilac: #f0edfc;
+  --color-warm: #b54708;
+  --color-warm-bg: #fdeee2;
+  --color-rose: #b4235a;
+  --color-rose-bg: #fcecf1;
+  --color-gold: #8a6100;
+  --color-gold-bg: #fff5d9;
 
-/* 2. Keyframes standards */
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
+  /* Surfaces */
+  --color-soft: #f5f8fa;
+  --color-night: #071e2e;
 
-/* 3. Nouveaux utilitaires personnalisés (Syntaxe v4) */
-@utility animation-delay-2000 {
-  animation-delay: 2s;
-}
+  /* Bordures */
+  --color-line: #e3e9ee;
+  --color-input: #8696a3;
 
-@utility animation-delay-4000 {
-  animation-delay: 4s;
+  /* Score et erreurs */
+  --color-positive: #0a7a50;
+  --color-positive-bg: #e7f6ef;
+  --color-error: #b42318;
+
+  /* Rayons */
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-frame: 16px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  /* Ombres */
+  --shadow-1: 0 1px 2px rgb(14 26 36 / 0.06);
+  --shadow-2: 0 8px 24px rgb(14 26 36 / 0.08);
+  --shadow-3: 0 24px 64px rgb(15 75 112 / 0.18);
+  --shadow-panel: 0 24px 24px rgb(9 28 46 / 0.14);
+
+  /* Polices (variables posées par next/font sur <html>) */
+  --font-sans: var(--font-flex), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, "SFMono-Regular", monospace;
 }

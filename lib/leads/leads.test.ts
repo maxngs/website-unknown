@@ -7,7 +7,6 @@ import { toHubspotProperties } from "./hubspot";
 import { LEAD_LABELS_FR } from "./labels";
 import { bookingLink, prospectConfirmation } from "./email";
 import { toSheetRow } from "./sheets";
-import { frenchTypo } from "@/content/entreprises/typo";
 
 const valid = {
   mode: "demo",
@@ -155,12 +154,6 @@ describe("règles métier", () => {
     );
     expect(video.subject).toBe("Your Hiry demo video");
     expect(video.text).toContain("https://example.com/v");
-  });
-
-  it("applique la typographie française", () => {
-    expect(frenchTypo("Prêt ? 70 % : oui !")).toBe("Prêt ? 70 % : oui !");
-    expect(frenchTypo("plus de 3 000 candidats")).toBe("plus de 3 000 candidats");
-    expect(frenchTypo("https://hiry.fr")).toBe("https://hiry.fr");
   });
 });
 

@@ -3,9 +3,9 @@
 // RESEND_API_KEY, LEADS_FROM_EMAIL (domaine vérifié dans Resend),
 // LEADS_NOTIFY_TO (destinataires internes, séparés par des virgules).
 // ============================================================
-import type { DemoRequest } from "./schema";
+import type { Lead } from "./schema";
 import { segmentFromTaille } from "./options";
-import type { LeadLabels } from "./labels";
+import { tailleLabel, type LeadLabels } from "./labels";
 
 type Mail = {
   to: string[];
@@ -56,9 +56,24 @@ function layout(body: string) {
 </div></body></html>`;
 }
 
+/** Récapitulatif interne : un titre et un tableau libellé / valeur. */
+function recap(title: string, rows: [string, string][]): Pick<Mail, "html" | "text"> {
+  const html = layout(
+    `<h1 style="font-size:18px;margin:0 0 16px">${escape(title)}</h1>
+<table style="width:100%;border-collapse:collapse;font-size:14px">${rows
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:6px 12px 6px 0;color:rgba(15,14,12,.55);vertical-align:top;white-space:nowrap">${escape(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${escape(v)}</td></tr>`
+      )
+      .join("")}</table>`
+  );
+  const text = rows.map(([k, v]) => `${k} : ${v}`).join("\n");
+  return { html, text };
+}
+
 /** Notification interne : récapitulatif lisible, toutes les données. */
 export function internalNotification(
-  lead: DemoRequest,
+  lead: Lead,
   labels: LeadLabels,
   hubspot: string
 ): Omit<Mail, "to"> {
@@ -73,11 +88,11 @@ export function internalNotification(
     ["Email", lead.email],
     ["Téléphone", lead.phone],
     ["Entreprise", lead.company],
-    ["Fonction", labels.fonction[lead.fonction]],
-    ["Taille", `${labels.taille[lead.taille]} (${segment})`],
+    ["Fonction", lead.fonction && labels.fonction[lead.fonction]],
+    ["Taille", `${tailleLabel(labels, lead.taille)} (${segment})`],
     ["Recrutements / 12 mois", lead.recrutements && labels.recrutements[lead.recrutements]],
     ["Types de postes", list(lead.typesPostes, labels.typesPostes) || undefined],
-    ["Problématique", labels.problematique[lead.problematique]],
+    ["Problématique", lead.problematique && labels.problematique[lead.problematique]],
     ["Précision", lead.problematiqueAutre],
     ["Autres problématiques", list(lead.autresProblematiques, labels.problematique) || undefined],
     ["Outil actuel", lead.outil && labels.outil[lead.outil]],
@@ -94,17 +109,26 @@ export function internalNotification(
   const filled = rows.filter((r): r is [string, string] => Boolean(r[1]));
 
   const subject = `[${segment}] ${lead.mode === "demo" ? "Démo" : "Vidéo"} : ${lead.company} (${lead.firstName} ${lead.lastName})`;
-  const html = layout(
-    `<h1 style="font-size:18px;margin:0 0 16px">${escape(subject)}</h1>
-<table style="width:100%;border-collapse:collapse;font-size:14px">${filled
-      .map(
-        ([k, v]) =>
-          `<tr><td style="padding:6px 12px 6px 0;color:rgba(15,14,12,.55);vertical-align:top;white-space:nowrap">${escape(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${escape(v)}</td></tr>`
-      )
-      .join("")}</table>`
-  );
-  const text = filled.map(([k, v]) => `${k} : ${v}`).join("\n");
-  return { subject, html, text, replyTo: lead.email };
+  return { subject, ...recap(subject, filled), replyTo: lead.email };
+}
+
+/** Notification interne d'un message du formulaire de contact. */
+export function contactNotification(
+  c: { firstName: string; lastName: string; email: string; message: string; attribution: Record<string, string | undefined> },
+  objet: string,
+  hubspot: string
+): Omit<Mail, "to"> {
+  const subject = `[Contact] ${objet} : ${c.firstName} ${c.lastName}`;
+  const rows: [string, string | undefined][] = [
+    ["Objet", objet],
+    ["Nom", `${c.firstName} ${c.lastName}`],
+    ["Email", c.email],
+    ["Message", c.message],
+    ...Object.entries(c.attribution),
+    ["HubSpot", hubspot],
+  ];
+  const filled = rows.filter((r): r is [string, string] => Boolean(r[1]));
+  return { subject, ...recap(subject, filled), replyTo: c.email };
 }
 
 const CONFIRM = {
@@ -141,7 +165,7 @@ const CONFIRM = {
 } as const;
 
 /** Lien de prise de créneau pré-rempli (paramètres lus par HubSpot Meetings et Calendly). */
-export function bookingLink(base: string, lead: Pick<DemoRequest, "firstName" | "lastName" | "email">) {
+export function bookingLink(base: string, lead: Pick<Lead, "firstName" | "lastName" | "email">) {
   try {
     const url = new URL(base);
     url.searchParams.set("firstName", lead.firstName);
@@ -156,7 +180,7 @@ export function bookingLink(base: string, lead: Pick<DemoRequest, "firstName" | 
 
 /** Confirmation au prospect, dans sa langue. */
 export function prospectConfirmation(
-  lead: DemoRequest,
+  lead: Lead,
   links: { booking?: string; video?: string }
 ): Omit<Mail, "to"> {
   const c = CONFIRM[lead.locale];

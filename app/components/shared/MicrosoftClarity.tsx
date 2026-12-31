@@ -6,34 +6,13 @@
 // ============================================================
 "use client";
 
-import { useEffect, useState } from "react";
 import Script from "next/script";
+import { useTrackingAllowed } from "./useCookieConsent";
 
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 
-/** Lit le cookie "cookie-consent" géré par CookieBanner.tsx. */
-function hasConsent(): boolean {
-  if (typeof document === "undefined") return false;
-  return /(^|;\s*)cookie-consent=accepted/.test(document.cookie);
-}
-
 export function MicrosoftClarity() {
-  const [consent, setConsent] = useState(false);
-
-  useEffect(() => {
-    // 1) Check immédiat au mount (cas où l'utilisateur a déjà accepté à une visite précédente)
-    if (hasConsent()) {
-      setConsent(true);
-      return;
-    }
-
-    // 2) Sinon, on écoute l'événement custom dispatché par CookieBanner au clic "Accepter"
-    const handler = () => {
-      if (hasConsent()) setConsent(true);
-    };
-    window.addEventListener("cookie-consent-changed", handler);
-    return () => window.removeEventListener("cookie-consent-changed", handler);
-  }, []);
+  const consent = useTrackingAllowed();
 
   if (!CLARITY_ID || !consent) return null;
 

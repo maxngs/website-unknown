@@ -1,8 +1,8 @@
 // scripts/gen-og-images.mjs
-// Génère 4 OG images PNG (1200x630) — une par silo du Mag.
+// Génère 3 OG images PNG (1200x630) — une par silo du Mag.
 // Utilise sharp pour rendre les SVG en PNG. Lancer avec: node scripts/gen-og-images.mjs
 import sharp from "sharp";
-import { writeFile, mkdir } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,16 +25,9 @@ const SILOS = [
     to: "#6D28D9",
   },
   {
-    slug: "ecoles",
-    name: "Écoles & Enseignement supérieur",
-    eyebrow: "03 · Écoles",
-    from: "#10B981",
-    to: "#047857",
-  },
-  {
     slug: "etudes",
     name: "Études & Baromètres",
-    eyebrow: "04 · Études",
+    eyebrow: "03 · Études",
     from: "#F59E0B",
     to: "#B45309",
   },

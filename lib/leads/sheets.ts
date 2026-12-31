@@ -6,12 +6,12 @@
 // Une colonne par information, dans l'ordre de toSheetRow : le script
 // crée l'en-tête au premier envoi et range ensuite chaque valeur
 // sous sa colonne, même si l'équipe en ajoute ou en déplace.
-import type { DemoRequest } from "./schema";
+import type { Lead } from "./schema";
 import { segmentFromTaille } from "./options";
-import type { LeadLabels } from "./labels";
+import { tailleLabel, type LeadLabels } from "./labels";
 
 export function toSheetRow(
-  lead: DemoRequest,
+  lead: Lead,
   labels: LeadLabels
 ): Record<string, string> {
   const list = (vals: string[], dict: Record<string, string>) =>
@@ -27,11 +27,11 @@ export function toSheetRow(
     Nom: lead.lastName,
     Email: lead.email,
     Téléphone: lead.phone ?? "",
-    Fonction: labels.fonction[lead.fonction],
-    Taille: labels.taille[lead.taille],
+    Fonction: lead.fonction ? labels.fonction[lead.fonction] : "",
+    Taille: tailleLabel(labels, lead.taille),
     "Recrutements / 12 mois": lead.recrutements ? labels.recrutements[lead.recrutements] : "",
     "Types de postes": list(lead.typesPostes, labels.typesPostes),
-    Problématique: labels.problematique[lead.problematique],
+    Problématique: lead.problematique ? labels.problematique[lead.problematique] : "",
     Précision: lead.problematiqueAutre ?? "",
     "Autres problématiques": list(lead.autresProblematiques, labels.problematique),
     "Outil actuel": lead.outil ? labels.outil[lead.outil] : "",
@@ -49,7 +49,7 @@ export function toSheetRow(
 }
 
 export async function appendToSheet(
-  lead: DemoRequest,
+  lead: Lead,
   labels: LeadLabels,
   env: { url?: string; secret?: string } = {
     url: process.env.DEMO_LEADS_SHEET_URL,
