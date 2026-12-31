@@ -11,8 +11,11 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | A1 | entreprises | Trop de candidatures hors sujet : 7 causes et comment y remédier | trop de candidatures | Le problème n'est pas de trouver des candidats, c'est de trouver les bons | Publié | #12 |
 | A2 | entreprises | L'IA a-t-elle le droit de trier des CV ? Ce que dit la loi | ia trier cv légal | Décision humaine, scores expliqués, AI Act au 2 déc. 2027 | Publié | #12 |
 | A3 | candidats | CV format ATS : 7 erreurs, et ce qu'aucun ATS ne verra | cv format ats | Le CV ne dit pas tout | Publié | #12 |
-| A4 | entreprises | Logiciel de recrutement gratuit : ce qu'il faut savoir avant de choisir | logiciel de recrutement gratuit | Gratuit ou payant, ce qui compte vraiment (Hiry n'a pas d'offre gratuite ; à partir de 199 € HT par mois) | En PR | #19 |
-| A5 | entreprises | Trier 200 candidatures en 2 heures, avec une grille de tri gratuite | tri de cv, grille de tri de cv | Des profils, pas des CV | À faire | |
+| A4 | entreprises | Logiciel de recrutement gratuit : ce qu'il faut savoir avant de choisir | logiciel de recrutement gratuit | Gratuit ou payant, ce qui compte vraiment (Hiry n'a pas d'offre gratuite ; à partir de 199 € HT par mois) | Publié | #19 |
+| A5 | entreprises | Trier 200 candidatures en 2 heures, avec une grille de tri gratuite | tri de cv, grille de tri de cv | Des profils, pas des CV | Publié | #21 |
+| A15 | entreprises | Candidatures réécrites par l'IA : repérer les bons profils quand tous les CV se ressemblent | cv écrit par ia recruteur | Veille S53 (sources et précautions dans la table de veille) ; le CV ne dit pas tout, l'échange unique avec Hiron porte sur ce que la personne a fait | À faire | |
+| A16 | candidats | Se faire recommander pour un poste : réseau, cooptation et candidature spontanée | se faire coopter | Veille S53 (sources et précautions dans la table de veille) ; juniors et expérimentés | À faire | |
+| A17 | entreprises | Recruter un docteur (PhD) en PME : profils, salaire et dispositifs | recruter un docteur | Veille S53 (sources et précautions dans la table de veille) ; vérifier les dispositifs d'aide sur une source officielle | À faire | |
 | A6 | candidats | Valoriser 10 ans d'expérience : ce que votre CV ne dit pas | valoriser son expérience cv | Profils de 3 à 15 ans, sans jargon | À faire | |
 | A7 | entreprises | Qu'est-ce qu'un ATS ? Définition, fonctions et critères de choix | ats recrutement, ats définition | Ce qu'un ATS IA-native change | À faire | |
 | A8 | entreprises | Entretien structuré : la méthode pour les PME | entretien structuré | Complément de l'échange avec Hiron | À faire | |
@@ -32,8 +35,8 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | F1 | Commercial (technico-commercial) | fiche de poste commercial | Publié | #12 |
 | F2 | Assistant(e) RH | fiche de poste assistant rh | Publié | #12 |
 | F3 | Assistant(e) de direction | fiche de poste assistante de direction | Publié | #12 |
-| F4 | Office manager | office manager fiche de poste | En PR | #17 |
-| F5 | Comptable | fiche de poste comptable | En PR | #20 |
+| F4 | Office manager | office manager fiche de poste | Publié | #17 |
+| F5 | Comptable | fiche de poste comptable | Publié | #20 |
 | F6 | Technicien(ne) de maintenance | fiche de poste technicien de maintenance | À faire | |
 | F7 | Développeur web | fiche de poste développeur web | À faire | |
 | F8 | Magasinier | fiche de poste magasinier | À faire | |
@@ -51,12 +54,12 @@ Mise à jour sur la même URL : sources en lien, chiffres vérifiés, discours a
 
 | # | Fichier | Ce qui doit changer | Statut | PR |
 | --- | --- | --- | --- | --- |
-| R1 | content/mag/entreprises/logiciel-recrutement-ia-pme-2026.mdx | Retirer Big Five, Jung, « première plateforme française » ; parler d'ATS IA-native | En PR | #16 |
-| R2 | content/mag/entreprises/cout-recrutement-rate-pme.mdx | Remplacer les fourchettes non sourcées par un calcul détaillé et sourcé | En PR | #16 |
+| R1 | content/mag/entreprises/logiciel-recrutement-ia-pme-2026.mdx | Retirer Big Five, Jung, « première plateforme française » ; parler d'ATS IA-native | Publié | #16 |
+| R2 | content/mag/entreprises/cout-recrutement-rate-pme.mdx | Remplacer les fourchettes non sourcées par un calcul détaillé et sourcé | Publié | #16 |
 | R3 | content/mag/candidats/questions-entretien-stage-reponses.mdx | Ajouter un tableau question / réponse type | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
-| R4 | content/mag/candidats/ia-cv-entretien-nouvelles-regles.mdx | Retirer « 75 % des CV filtrés par les ATS » ; actualiser pour 2027 | En PR | #16 |
+| R4 | content/mag/candidats/ia-cv-entretien-nouvelles-regles.mdx | Retirer « 75 % des CV filtrés par les ATS » ; actualiser pour 2027 | Publié | #16 |
 | R5 | content/mag/entreprises/culture-fit-recrutement-entreprise.mdx | Recentrer sur des critères professionnels observables | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
-| R6 | content/mag/entreprises/evaluer-soft-skills-entretien.mdx | Ajouter une grille d'évaluation | En PR | #16 |
+| R6 | content/mag/entreprises/evaluer-soft-skills-entretien.mdx | Ajouter une grille d'évaluation | Publié | #16 |
 | R7 | content/mag/candidats/soft-skills-stage-alternance.mdx | Corriger le chiffre LinkedIn mal attribué ; exemples | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
 | R8 | content/mag/entreprises/recrutement-collaboratif-marque-manager.mdx | Angle « impliquer ses managers dans le recrutement » | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |
 | R9 | content/mag/candidats/alternance-ou-stage-lequel-choisir.mdx | Grille de rémunération 2027 sourcée | Bloqué (réécrit le 28 déc. 2026, publié avec la refonte) | |

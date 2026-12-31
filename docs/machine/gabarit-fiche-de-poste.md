@@ -40,3 +40,13 @@ Priorité 3 : jusqu'à 100 métiers, à partir de l'outil « Créez votre requê
 - Rattachement : « Direction » ou « Direction commerciale », jamais « Dirigeant ».
 - Fiche ROME : lier la page de France Travail (francetravail.fr ou francetravail.org), pas une copie publiée par un tiers.
 - Encadré « Ce que fait Hiry » : reprendre la formulation de référence du socle (échange unique, 12 dimensions).
+
+## Format lu par le site (ajouté le 31 décembre 2026)
+
+La page est construite à partir du texte de la fiche. `npm test` contrôle ce format sur chaque fiche : il doit passer avant toute livraison.
+
+- Modèle à copier : une ligne par champ ou par puce, jamais de retour à la ligne au milieu d'un texte.
+- Rubriques obligatoires, écrites ainsi : Intitulé, Rattachement, Missions principales, Compétences techniques, Soft skills clés, Conditions.
+- « 10 questions d'entretien » : un tableau de 10 lignes exactement.
+- « Ce que le CV ne dit pas » : une liste de 3 points exactement.
+- « Le métier en chiffres » : garder la tournure « 2,28 millions de projets de recrutement en 2026, tous métiers confondus, et 43,8 % de ces projets sont jugés difficiles ».

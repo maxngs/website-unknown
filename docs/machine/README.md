@@ -33,7 +33,7 @@ Ce dossier est la source de vérité commune à tout ce qui produit du contenu p
 3. Vérifier l'angle et 2 ou 3 chiffres au hasard (le lien de source doit porter le chiffre).
 4. Valider les PR au fil de l'eau : tant qu'une PR n'est pas mergée, le backlog de main n'est pas à jour.
 5. Corriger directement dans GitHub si besoin, puis merger. Le site se redéploie seul.
-6. Passer la ligne du backlog en « Publié ».
+6. Passer la ligne du backlog en « Publié ». En cas de conflit sur `backlog.md`, garder les 2 côtés : une ligne « En PR » ou « Publié » ne revient jamais à « À faire », sinon la machine réécrit le contenu.
 
 Une PR qui ne convient pas : la fermer avec un commentaire qui dit pourquoi, et ajuster la règle dans socle-et-discours.md ou le gabarit pour que l'erreur ne revienne pas.
 
