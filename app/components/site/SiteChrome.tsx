@@ -15,12 +15,6 @@ export default function SiteChrome({
 }) {
   return (
     <>
-      <a
-        href="#contenu"
-        className="sr-only z-[80] rounded-pill bg-atlantic px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Aller au contenu
-      </a>
       <CandidateBanner />
       <SiteHeader current={current} />
       <main id="contenu" tabIndex={-1} className="outline-none">
