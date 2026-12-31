@@ -1,11 +1,14 @@
 // ============================================================
 // Schéma du formulaire de démo — partagé client / serveur.
 // Les messages d'erreur sont des CODES : le formulaire les traduit
-// (content/entreprises/*.ts → form.errors), le serveur les renvoie tels quels.
+// (app/components/site/formulaire.tsx), le serveur les renvoie tels quels.
 // ============================================================
 import { z } from "zod";
 import {
   CHECKLIST,
+  DEFI_TO_PROBLEMATIQUE,
+  DEFIS,
+  DEFIS_LABELS,
   ECHEANCES,
   FONCTIONS,
   FORMULES_SOUHAITEES,
@@ -14,7 +17,11 @@ import {
   PROBLEMATIQUES,
   RECRUTEMENTS,
   TAILLES,
+  TAILLES_SITE,
   TYPES_POSTES,
+  type Defi,
+  type Problematique,
+  type TailleSite,
 } from "./options";
 
 export const ERROR_CODES = [
@@ -31,17 +38,23 @@ export const MESSAGE_MAX = 500;
 /** Numéro français, indicatif +33 / 0033 facultatif, séparateurs libres. */
 const PHONE_FR = /^(?:(?:\+|00)33[\s.-]?(?:\(0\)[\s.-]?)?|0)[1-9](?:[\s.-]?\d{2}){4}$/;
 
-const required = (max: number) =>
+export const required = (max: number) =>
   z
     .string({ error: "required" })
     .trim()
     .min(1, { error: "required" })
     .max(max, { error: "too_long" });
 
+export const emailField = z
+  .string({ error: "required" })
+  .trim()
+  .min(1, { error: "required" })
+  .pipe(z.email({ error: "email" }).max(160, { error: "too_long" }));
+
 const optionalText = (max: number) =>
   z.string().trim().max(max, { error: "too_long" }).optional();
 
-const attributionSchema = z
+export const attributionSchema = z
   .object({
     utm_source: z.string().max(200),
     utm_medium: z.string().max(200),
@@ -59,11 +72,7 @@ export const demoRequestSchema = z
     mode: z.enum(MODES),
     firstName: required(80),
     lastName: required(80),
-    email: z
-      .string({ error: "required" })
-      .trim()
-      .min(1, { error: "required" })
-      .pipe(z.email({ error: "email" }).max(160, { error: "too_long" })),
+    email: emailField,
     phone: z
       .string()
       .trim()
@@ -119,6 +128,66 @@ export const demoRequestSchema = z
 
 export type DemoRequestInput = z.input<typeof demoRequestSchema>;
 export type DemoRequest = z.output<typeof demoRequestSchema>;
+
+/**
+ * Demande telle que la traitent HubSpot, la Sheet et les e-mails : celle de
+ * l'ancien formulaire, ou celle du nouveau site (sans fonction, avec une
+ * taille de la nouvelle grille et une problématique facultative).
+ */
+export type Lead = Omit<DemoRequest, "fonction" | "taille" | "problematique" | "consent"> & {
+  fonction?: DemoRequest["fonction"];
+  taille: DemoRequest["taille"] | TailleSite;
+  problematique?: Problematique;
+};
+
+// ------------------------------------------------------------
+// Nouveau site, /fr/demo, étape 1 : coordonnées, taille, défis.
+// Pas de case à cocher : la mention sous le bouton informe, la demande
+// de démo elle-même fonde le traitement (mesures précontractuelles).
+// ------------------------------------------------------------
+export const siteDemoSchema = z.object({
+  firstName: required(80),
+  lastName: required(80),
+  email: emailField,
+  company: required(120),
+  taille: z.enum(TAILLES_SITE, { error: "required" }),
+  defis: z.array(z.enum(DEFIS)).max(DEFIS.length).default([]),
+  attribution: attributionSchema.default({}),
+  eventId: z.string().max(80).optional(),
+});
+export type SiteDemoInput = z.input<typeof siteDemoSchema>;
+export type SiteDemo = z.output<typeof siteDemoSchema>;
+
+/** Demande du nouveau site → format commun aux canaux existants. */
+export function siteDemoToLead(d: SiteDemo): Lead {
+  const defis = [...new Set(d.defis)] as Defi[];
+  const mapped = [
+    ...new Set(defis.flatMap((k) => (DEFI_TO_PROBLEMATIQUE[k] ? [DEFI_TO_PROBLEMATIQUE[k]!] : []))),
+  ];
+  const [problematique, ...autres] = mapped;
+  return {
+    mode: "demo",
+    firstName: d.firstName,
+    lastName: d.lastName,
+    email: d.email,
+    phone: undefined,
+    company: d.company,
+    taille: d.taille,
+    problematique,
+    problematiqueAutre: undefined,
+    autresProblematiques: autres,
+    typesPostes: [],
+    checklist: [],
+    message: defis.length
+      ? `Défis de recrutement : ${defis.map((k) => DEFIS_LABELS[k]).join(", ")}`
+      : undefined,
+    attribution: { ...d.attribution, page: d.attribution.page ?? "/fr/demo" },
+    locale: "fr",
+    eventId: d.eventId,
+  };
+}
+
+export const siteDemoLeadSchema = siteDemoSchema.transform(siteDemoToLead);
 
 /** Erreurs par champ (premier code rencontré), pour l'affichage inline. */
 export type FieldErrors = Partial<Record<string, ErrorCode>>;

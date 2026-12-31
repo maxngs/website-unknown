@@ -1,223 +1,112 @@
+// ============================================================
+// Glossaire (refonte/pages/glossaire.md ; Figma 362:4, 362:596).
+// ============================================================
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-
-import TopBar from "@/app/components/hiry/TopBar";
-import Nav from "@/app/components/hiry/Nav";
-import Link from "@/app/components/hiry/Link";
-import { APP } from "@/app/components/hiry/links";
-import { SITE_URL } from "@/app/components/hiry/seo";
+import { notFound } from "next/navigation";
+import SiteChrome from "@/app/components/site/SiteChrome";
+import JsonLd from "@/app/components/site/JsonLd";
+import { CtaFinal } from "@/app/components/site/blocks";
+import { cx, SmartLink } from "@/app/components/site/ui";
+import { CenteredHero, ChipLink } from "@/app/components/site/mag/Blocs";
+import BarreLettres from "@/app/components/site/glossaire/BarreLettres";
 import { getAllGlossaryEntries } from "@/lib/glossaire";
+import { letterOf, letters } from "@/lib/site/glossaire";
+import { ROUTES } from "@/lib/site/navigation";
+import { absoluteUrl, breadcrumbLd, graph, organizationLd, pageMetadata, webPageLd, websiteLd } from "@/lib/site/seo";
+import { frTypo } from "@/lib/site/typo";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "glossary" });
-  return {
-    title: t("label"),
-    description: t("subtitle"),
-    alternates: {
-      canonical: `/${locale}/glossaire`,
-      languages: { fr: "/fr/glossaire" },
-    },
-  };
-}
+const TITLE = "Glossaire du recrutement\u00a0: les définitions simples | Hiry";
+const LEAD =
+  "Des définitions courtes et sourcées, écrites pour les PME et les ETI. Chaque terme renvoie vers les guides du Mag et les fiches de poste.";
 
-export default async function GlossaryPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: LEAD, path: ROUTES.glossaire });
+
+const FREQUENTS = ["ats-applicant-tracking-system", "vivier-de-candidats", "soft-skills", "marque-employeur", "multidiffusion"];
+
+export default async function GlossairePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  const t = await getTranslations("glossary");
-  const nav = await getTranslations("nav");
+  if (locale !== "fr") notFound();
   const entries = getAllGlossaryEntries();
-  const base = `${SITE_URL}/${locale}/glossaire`;
-
-  // CollectionPage + DefinedTermSet — le glossaire comme référentiel citable
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "@id": base,
-        url: base,
-        name: t("label"),
-        description: t("subtitle"),
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        inLanguage: "fr-FR",
-      },
-      {
-        "@type": "DefinedTermSet",
-        "@id": `${base}#termset`,
-        name: t("label"),
-        description: t("subtitle"),
-        url: base,
-        inLanguage: "fr-FR",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        hasDefinedTerm: entries.map((e) => ({
-          "@type": "DefinedTerm",
-          "@id": `${base}/${e.slug}`,
-          name: e.term,
-          description: e.shortDefinition,
-          url: `${base}/${e.slug}`,
-          inDefinedTermSet: { "@id": `${base}#termset` },
-        })),
-      },
-    ],
-  };
+  const first = new Set<string>();
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    <SiteChrome current={ROUTES.glossaire}>
+      <JsonLd
+        data={graph(
+          organizationLd(),
+          websiteLd(),
+          webPageLd({ path: ROUTES.glossaire, name: TITLE, description: LEAD, type: "CollectionPage" }),
+          {
+            "@type": "DefinedTermSet",
+            "@id": `${absoluteUrl(ROUTES.glossaire)}#termset`,
+            name: "Glossaire du recrutement",
+            description: LEAD,
+            url: absoluteUrl(ROUTES.glossaire),
+            inLanguage: "fr-FR",
+            hasDefinedTerm: entries.map((e) => ({
+              "@type": "DefinedTerm",
+              name: e.term,
+              description: e.shortDefinition,
+              url: absoluteUrl(`/fr${e.href}`),
+            })),
+          },
+          breadcrumbLd([{ name: "Accueil", path: ROUTES.home }, { name: "Glossaire" }], ROUTES.glossaire),
+        )}
       />
-      <TopBar />
-      <Nav
-        links={[
-          { href: "/mag", label: nav("mag") },
-          { href: "/#eco", label: nav("solutions") },
-        ]}
-      />
-
-      <main>
-        <header
-          style={{ padding: "44px 44px 0", maxWidth: 1400, margin: "0 auto" }}
-        >
-          <div data-r="bleed" className="mag-rule" />
-          <div className="rv-up" style={{ padding: "44px 0 40px", maxWidth: 760 }}>
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: ".18em",
-                color: "rgba(15,14,12,.45)",
-                marginBottom: 18,
-              }}
-            >
-              {t("label")} · {entries.length} {t("count")}
-            </div>
-            <h1
-              className="serif"
-              style={{
-                fontStyle: "normal",
-                fontWeight: 400,
-                fontSize: "clamp(38px,5vw,70px)",
-                lineHeight: 1.03,
-                letterSpacing: "-.02em",
-                margin: "0 0 18px",
-                textWrap: "balance",
-              }}
-            >
-              {t.rich("title", {
-                em: (c) => <em style={{ fontStyle: "italic" }}>{c}</em>,
-              })}
-            </h1>
-            <p
-              style={{
-                fontSize: 16.5,
-                lineHeight: 1.6,
-                color: "rgba(15,14,12,.65)",
-                margin: 0,
-              }}
-            >
-              {t("subtitle")}
-            </p>
-          </div>
-          <div data-r="bleed" className="mag-rule" />
-        </header>
-
-        <section
-          style={{ padding: "10px 44px 70px", maxWidth: 1400, margin: "0 auto" }}
-        >
-          {entries.map((e, i) => (
-            <Link
-              key={e.slug}
-              href={`/glossaire/${e.slug}`}
-              data-r="g"
-              className="rv-up mag-item"
-              style={{
-                display: "grid",
-                gridTemplateColumns: "minmax(0,260px) minmax(0,1fr)",
-                gap: 32,
-                alignItems: "baseline",
-                padding: "26px 14px",
-                margin: "0 -14px",
-                borderBottom:
-                  i === entries.length - 1
-                    ? undefined
-                    : "1px solid rgba(15,14,12,.15)",
-                borderRadius: 10,
-                animationRange: `entry ${i * 4}% entry ${26 + i * 4}%`,
-              }}
-            >
-              <span
-                className="serif"
-                style={{
-                  fontStyle: "normal",
-                  fontSize: "clamp(20px,2vw,27px)",
-                  lineHeight: 1.2,
-                }}
-              >
-                {e.term}
-              </span>
-              <span
-                style={{
-                  fontSize: 14.5,
-                  lineHeight: 1.6,
-                  color: "rgba(15,14,12,.65)",
-                }}
-              >
-                {e.shortDefinition}
-              </span>
-            </Link>
+      <CenteredHero
+        crumbs={[{ name: "Accueil", href: ROUTES.home }, { name: "Glossaire" }]}
+        eyebrow="Glossaire du recrutement"
+        eyebrowTone="positive"
+        title={
+          <span className="mx-auto block max-w-[940px]">
+            Les mots du recrutement, <span className="text-gradient">définis simplement</span>.
+          </span>
+        }
+        lead={LEAD}
+        search={{ placeholder: "Rechercher un terme…", dans: "glossaire", night: true }}
+      >
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <p className="font-mono text-[12px] leading-5 text-muted max-sm:w-full">Les plus recherchés&nbsp;:</p>
+          {FREQUENTS.flatMap((s) => entries.find((e) => e.slug === s) ?? []).map((e) => (
+            <ChipLink key={e.slug} href={`/fr${e.href}`}>{e.term}</ChipLink>
           ))}
-        </section>
+        </div>
+      </CenteredHero>
 
-        <section
-          style={{ padding: "0 44px 90px", maxWidth: 1400, margin: "0 auto" }}
-        >
-          <div
-            data-r="g"
-            className="rv-scale"
-            style={{
-              background: "var(--color-cyan)",
-              borderRadius: 28,
-              padding: "clamp(36px,4vw,60px)",
-              display: "grid",
-              gridTemplateColumns: "1fr auto",
-              gap: 40,
-              alignItems: "center",
-              animationRange: "entry 0% entry 40%",
-            }}
-          >
-            <h2
-              style={{
-                fontWeight: 700,
-                fontSize: "clamp(26px,2.8vw,40px)",
-                lineHeight: 1.08,
-                letterSpacing: "-.03em",
-                margin: 0,
-                maxWidth: 620,
-              }}
-            >
-              {t("ctaTitle")}
-            </h2>
-            <Link
-              href={APP.signupCandidate}
-              className="btn btn-ink-alt"
-              style={{ fontSize: 15, padding: "16px 30px" }}
-            >
-              {t("ctaLabel")}
-            </Link>
-          </div>
-        </section>
-      </main>
-    </>
+      <BarreLettres letters={letters(entries)} />
+
+      <section aria-label="Tous les termes" className="bg-fade-soft pt-8 pb-[100px] lg:pt-12 lg:pb-[150px]">
+        <ul className="wrap grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {entries.map((e) => {
+            const letter = letterOf(e.term);
+            const isFirst = !first.has(letter);
+            first.add(letter);
+            return (
+              <li
+                key={e.slug}
+                id={isFirst ? `lettre-${letter}` : undefined}
+                data-lettre={isFirst ? letter : undefined}
+                className="group relative flex min-w-0 scroll-mt-[72px] flex-col rounded-[18px] border border-line bg-white p-[18px] transition-colors hover:border-atlantic lg:min-h-[174px] lg:p-[22px]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="min-w-0 text-[18px] leading-[26px] font-semibold lg:text-[19px]">
+                    <SmartLink href={`/fr${e.href}`} className="text-text after:absolute after:inset-0 after:rounded-[18px] group-hover:text-atlantic">
+                      {e.term}
+                    </SmartLink>
+                  </h2>
+                  <span aria-hidden="true" className={cx("grid size-7 shrink-0 place-items-center rounded-[8px] font-mono text-[12px]", isFirst ? "bg-atlantic text-white" : "bg-soft text-atlantic")}>
+                    {letter}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-[15px] leading-[22px] text-muted">{frTypo(e.shortDefinition)}</p>
+                <p aria-hidden="true" className="mt-auto pt-3.5 text-[14px] leading-5 font-medium text-atlantic max-lg:hidden">Lire la définition →</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <CtaFinal title="Recevez les bons profils, sans trier 100 CV." className="!pt-0" />
+    </SiteChrome>
   );
 }

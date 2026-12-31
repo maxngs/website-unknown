@@ -61,7 +61,7 @@ Mission : rédiger l'article suivant du backlog.
 Mission : rédiger la page métier suivante.
 1. Prends la première ligne « À faire » de la table « Pages Fiche de poste » de backlog.md.
 2. Recherche web : fiche ROME du métier (France Travail), données BMO 2026 du métier, une source de rémunération datée (Apec, INSEE, convention collective). Lis les 5 premiers résultats Google sur « fiche de poste [métier] ».
-3. Rédige la page en suivant gabarit-fiche-de-poste.md à la lettre, dans content/mag/entreprises/fiche-de-poste-<metier>.mdx. 900 à 1 500 mots. Vouvoiement.
+3. Rédige la page en suivant gabarit-fiche-de-poste.md à la lettre, dans content/mag/entreprises/fiche-de-poste-<metier>.mdx (publiée à l'adresse /fr/recruter/<metier>). 900 à 1 500 mots. Vouvoiement.
 4. Livre en Pull Request.
 ```
 

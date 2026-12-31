@@ -37,6 +37,14 @@ Ce dossier est la source de vérité commune à tout ce qui produit du contenu p
 
 Une PR qui ne convient pas : la fermer avec un commentaire qui dit pourquoi, et ajuster la règle dans socle-et-discours.md ou le gabarit pour que l'erreur ne revienne pas.
 
-## Ajustements du site nécessaires
+## Adresses du site
 
-- Ajouter `/mag/entreprises/fiche-de-poste-*` et les futures routes au script `scripts/check-content-links.mjs` si besoin.
+| Contenu | Fichier | Adresse publique |
+| --- | --- | --- |
+| Article | content/mag/<silo>/<slug>.mdx | /fr/mag/<silo>/<slug> |
+| Fiche de poste | content/mag/entreprises/fiche-de-poste-<metier>.mdx | /fr/recruter/<metier> |
+| Terme | content/glossaire/<slug>.mdx | /fr/glossaire/<slug> |
+
+Le plan du site, le flux RSS (`/mag/feed.xml`) et `/llms.txt` se mettent à jour seuls à chaque publication. `scripts/check-content-links.mjs` connaît toutes les pages du site.
+
+Si le texte d'une page fixe change (tarifs, fonctionnalités…) : mettre à jour sa date dans `lib/site/pages.ts`, puis relancer `scripts/gen-markdown.mjs`, qui réécrit sa version Markdown pour les IA.

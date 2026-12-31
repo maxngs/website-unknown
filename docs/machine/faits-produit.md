@@ -35,7 +35,7 @@ Dernière mise à jour : 24 décembre 2026. Version publique : les faits interne
 | Décision | Toujours humaine ; toutes les candidatures restent accessibles (le recruteur règle son seuil d'affichage) ; étapes tracées |
 | Diffusion (montrée sur le site) | France Travail, Welcome to the Jungle, APEC, et d'autres jobboards : une dizaine à ce jour (18 déc. 2026), liste qui évolue en permanence. Formulation publique : « une dizaine de jobboards ». Le site carrières n'est pas un canal disponible au lancement (le citer « bientôt ») |
 | Mise en place | Plug and play : offres et candidatures existantes reprises au démarrage, sans paramétrage lourd ; export des données à tout moment. Aucun frais de mise en place |
-| Hébergement | Union européenne (fichiers compris). |
+| Hébergement | Union européenne. |
 | Conformité | RGPD ; conçu pour l'AI Act (obligations haut risque applicables au 2 décembre 2027) ; pas de reconnaissance des émotions, pratique interdite en recrutement depuis le 2 février 2025 (AI Act, art. 5, § 1, f) |
 | Modèle commercial | 100 % abonnement, pensé pour les PME. Abonnements Starter et Growth avec engagement de 1 an, payés à l'année ou chaque mois ; offre Flex sans engagement pour un recrutement ponctuel ; offre ETI et grands comptes sur devis. Aucun frais de mise en place. Toute la plateforme incluse dans chaque offre |
 | Grille tarifaire | Starter : 1 à 3 offres actives, jusqu'à 10 utilisateurs, 199 € HT par mois payé à l'année, ou 249 € HT en mensuel. Growth : 4 à 10 offres actives, jusqu'à 10 utilisateurs, 399 € HT par mois payé à l'année, ou 499 € HT en mensuel. Flex, sans engagement : 1 recrutement ponctuel, 1 utilisateur, 399 € HT pour 30 jours quel que soit le mode de paiement, puis 349 € HT par période de 30 jours ; le montant du Flex est déduit si l'entreprise passe à l'abonnement. ETI et grands comptes : au-delà de 10 offres actives, sur devis selon le nombre d'offres actives |
@@ -43,7 +43,7 @@ Dernière mise à jour : 24 décembre 2026. Version publique : les faits interne
 | Prix d'appel | À partir de 199 € HT par mois (Starter, payé à l'année). Remplace « à partir de 249 € HT par mois » (9 déc. 2026) |
 | Contenu commun à toutes les offres | Accès à toute la plateforme, de la création de l'offre à l'embauche (tout ce que fait un ATS) ; préqualification des candidats (échange unique de 10 à 15 minutes avec Hiron, qui crée le profil à 360°) ; matching prédictif sur 12 dimensions avec score expliqué. Utilisateurs : jusqu'à 10 (Starter, Growth), 1 (Flex), au cas par cas (ETI) |
 | Délai de démarrage | 1 à 2 semaines après la démo |
-| Démo | 30 minutes, sans engagement, sur https://hiry.fr/fr/demo (actuellement /fr/entreprises/demo) |
+| Démo | 30 minutes, sans engagement, sur https://hiry.fr/fr/demo |
 | URL des pages fonctionnalité | /fr/fonctionnalites/<slug>, hub /fr/fonctionnalites. Le suivi est à /fr/fonctionnalites/suivi-candidatures |
 | Équipe fondatrice | Maxime Noguès (fondateur, CTO) ; Stéphanie Noguès (co-fondatrice, COO) |
 | Société | Hiry, 36 RUE RASPAIL, L'ESCALATOR 36-40, 92300 LEVALLOIS-PERRET ; SIREN : 104764493 ; date de création : 11/05/2026 |
