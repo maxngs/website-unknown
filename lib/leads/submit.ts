@@ -51,6 +51,18 @@ export type LeadDeps = {
   env: { bookingUrl?: string };
 };
 
+/** Ligne « HubSpot » de l'e-mail interne en cas d'échec, avec sa cause. */
+export function hubspotFailure(e: unknown): string {
+  const status = /^HubSpot (\d{3})/.exec(e instanceof Error ? e.message : "")?.[1];
+  const cause =
+    status === "401" || status === "403"
+      ? ` (${status}, jeton HUBSPOT_ACCESS_TOKEN refusé : le renouveler dans Vercel)`
+      : status
+        ? ` (erreur ${status})`
+        : "";
+  return `ÉCHEC : créer le contact à la main${cause}`;
+}
+
 export const recipients = () =>
   (process.env.LEADS_NOTIFY_TO ?? "")
     .split(",")
@@ -146,7 +158,7 @@ export async function processDemoRequest(
   const hubspotP = deps.hubspot(lead);
   const hubspotLabel = hubspotP.then(
     (r) => (r === "ok" ? "contact à jour" : r === "partial" ? "contact créé, propriétés Hiry manquantes" : "non configuré"),
-    () => "ÉCHEC : créer le contact à la main"
+    hubspotFailure
   );
 
   const [hubspot, sheet, team, prospect, track] = await Promise.allSettled([

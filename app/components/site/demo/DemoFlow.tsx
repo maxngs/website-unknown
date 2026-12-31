@@ -218,8 +218,8 @@ export default function DemoFlow() {
           </h2>
           {/* Champ piège, invisible pour un humain. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-            <label htmlFor="demo-site-web">Site web</label>
-            <input ref={honeypot} id="demo-site-web" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+            <label htmlFor="demo-hp">Ne pas remplir</label>
+            <input ref={honeypot} id="demo-hp" name="hp_demo" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>
           <div className="grid gap-[22px] sm:grid-cols-2 sm:gap-4">
             <Field prefix="demo" id="firstName" label="Prénom" error={errors.firstName}>

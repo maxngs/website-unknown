@@ -109,8 +109,8 @@ export default function ContactForm() {
           </h2>
           {/* Champ piège, invisible pour un humain. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-            <label htmlFor="contact-site-web">Site web</label>
-            <input ref={honeypot} id="contact-site-web" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+            <label htmlFor="contact-hp">Ne pas remplir</label>
+            <input ref={honeypot} id="contact-hp" name="hp_contact" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
             <Field prefix="contact" id="firstName" label="Prénom" error={errors.firstName}>

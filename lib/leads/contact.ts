@@ -15,7 +15,7 @@ import { createOrUpdateContact } from "./hubspot";
 import { isRateLimited } from "./rateLimit";
 import { contactSchema, OBJETS_LABELS, type ContactRequest } from "./contact-schema";
 import { toFieldErrors } from "./schema";
-import { MIN_FILL_MS, recipients, type DemoResult, type RequestContext, type SubmitMeta } from "./submit";
+import { MIN_FILL_MS, hubspotFailure, recipients, type DemoResult, type RequestContext, type SubmitMeta } from "./submit";
 
 /** Propriétés HubSpot : uniquement des propriétés standard. */
 export function contactProperties(c: ContactRequest): Record<string, string> {
@@ -108,7 +108,7 @@ export async function processContact(
   const hubspotP = deps.hubspot(contact);
   const label = hubspotP.then(
     (r) => (r === "ok" ? "contact à jour" : "non configuré"),
-    () => "ÉCHEC : créer le contact à la main",
+    hubspotFailure,
   );
   const [hubspot, sheet, team, track] = await Promise.allSettled([
     hubspotP,

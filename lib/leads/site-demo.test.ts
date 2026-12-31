@@ -6,7 +6,7 @@ import { toHubspotProperties } from "./hubspot";
 import { toSheetRow } from "./sheets";
 import { internalNotification } from "./email";
 import { LEAD_LABELS_FR } from "./labels";
-import { MIN_FILL_MS, processDemoRequest, type LeadDeps } from "./submit";
+import { MIN_FILL_MS, hubspotFailure, processDemoRequest, type LeadDeps } from "./submit";
 import { resetRateLimit } from "./rateLimit";
 import { buildWeek, describeSlot, doublureFree, mondayOf, parisToUtc, slotSource } from "./creneaux";
 
@@ -133,5 +133,13 @@ describe("créneaux de démo", () => {
     expect(slotSource({ DEMO_SLOTS_DOUBLURE: "1" })).toBe("doublure");
     expect(slotSource({ HUBSPOT_MEETINGS_SLUG: "x", HUBSPOT_ACCESS_TOKEN: "y" })).toBe("hubspot");
     expect(slotSource({})).toBe("embed");
+  });
+});
+
+describe("hubspotFailure", () => {
+  it("nomme la cause d'un jeton refusé", () => {
+    expect(hubspotFailure(new Error("HubSpot 401: {}"))).toContain("HUBSPOT_ACCESS_TOKEN");
+    expect(hubspotFailure(new Error("HubSpot 400: {}"))).toContain("erreur 400");
+    expect(hubspotFailure(new Error("réseau"))).toBe("ÉCHEC : créer le contact à la main");
   });
 });
