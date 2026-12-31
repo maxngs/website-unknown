@@ -3,7 +3,8 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { isSiloSlug, SILO_SLUGS, type SiloSlug } from "./silos";
+import { SILO_SLUGS, type SiloSlug } from "./silos";
+import { MOVED, readingTime } from "./site/contenu";
 
 const BLOG_DIR = path.join(process.cwd(), "content/mag");
 
@@ -31,12 +32,14 @@ export interface BlogPostMeta {
   /** Image OG (ex: "/blog/mon-article.png"). Optionnelle. */
   image?: string;
   published: boolean;
-  /** Mots ~200/min pour estimer le temps de lecture. */
+  /** Temps de lecture : mots / 230. */
   readingTimeMin: number;
   /** Requête SEO cible principale (utilisée en interne pour audit éditorial). */
   targetQuery?: string;
   /** Questions FAQ structurées (balisées FAQPage). */
   faq?: FaqItem[];
+  /** « L'essentiel » : 3 points affichés en tête de l'article. */
+  tldr?: string[];
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -63,51 +66,67 @@ function resolveDateModified(data: Record<string, unknown>, filePath: string): s
   );
 }
 
-/** Calcule le temps de lecture (~200 mots/min, minimum 1 min). */
-function computeReadingTime(content: string): number {
-  const words = content.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
-}
+/** Une fiche de poste vit dans content/mag/entreprises, mais s'affiche sous /recruter. */
+const FICHE_PREFIX = "fiche-de-poste-";
 
-function buildMeta(silo: SiloSlug, filename: string): BlogPostMeta | null {
-  const slug = filename.replace(/\.mdx$/, "");
-  const filePath = path.join(BLOG_DIR, silo, filename);
-  const fileContent = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(fileContent);
-
-  const published = data.published !== false;
-  const dateModified = resolveDateModified(data, filePath);
-
+function readPost(silo: SiloSlug, slug: string): BlogPost {
+  const filePath = path.join(BLOG_DIR, silo, `${slug}.mdx`);
+  const { data, content } = matter(fs.readFileSync(filePath, "utf-8"));
   return {
     silo,
     slug,
-    href: `/mag/${silo}/${slug}`,
+    href: slug.startsWith(FICHE_PREFIX)
+      ? `/recruter/${slug.slice(FICHE_PREFIX.length)}`
+      : `/mag/${silo}/${slug}`,
     title: data.title ?? "Sans titre",
     description: data.description ?? "",
     date: data.date ?? "1970-01-01",
-    dateModified,
+    dateModified: resolveDateModified(data, filePath),
     author: data.author ?? "Hiry",
     authorSlug: data.authorSlug,
     tags: Array.isArray(data.tags) ? data.tags : [],
     image: data.image,
-    published,
-    readingTimeMin: computeReadingTime(content),
+    published: data.published !== false,
+    readingTimeMin: readingTime(content),
     targetQuery: data.targetQuery,
     faq: Array.isArray(data.faq) ? (data.faq as FaqItem[]) : undefined,
+    tldr: Array.isArray(data.tldr) ? (data.tldr as string[]) : undefined,
+    content,
   };
+}
+
+/** Tous les fichiers publiés d'un silo, fiches de poste comprises, du plus récent au plus ancien. */
+function readSilo(silo: SiloSlug): BlogPost[] {
+  const dir = path.join(BLOG_DIR, silo);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".mdx"))
+    .map((f) => readPost(silo, f.replace(/\.mdx$/, "")))
+    .filter((p) => p.published && !MOVED[`/mag/${silo}/${p.slug}`])
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+/** Un article sans son contenu, pour les listes. */
+export function toMeta(post: BlogPost): BlogPostMeta {
+  const meta: BlogPostMeta & { content?: string } = { ...post };
+  delete meta.content;
+  return meta;
+}
+
+/** Fiches de poste publiées (content/mag/entreprises/fiche-de-poste-*.mdx). */
+export function getFichePosts(): BlogPost[] {
+  return readSilo("entreprises").filter((p) => p.slug.startsWith(FICHE_PREFIX));
+}
+
+/** Articles publiés d'un silo, avec leur contenu. */
+export function getPostsWithContent(silo: SiloSlug): BlogPost[] {
+  return readSilo(silo).filter((p) => !p.slug.startsWith(FICHE_PREFIX));
 }
 
 /** Liste les articles publiés d'un silo, triés du plus récent au plus ancien. */
 export function getPostsBySilo(silo: SiloSlug): BlogPostMeta[] {
-  const dir = path.join(BLOG_DIR, silo);
-  if (!fs.existsSync(dir)) return [];
-
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => buildMeta(silo, f))
-    .filter((m): m is BlogPostMeta => m !== null && m.published)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return getPostsWithContent(silo).map(toMeta);
 }
 
 /** Liste tous les articles publiés (tous silos confondus), triés par date desc. */
@@ -119,48 +138,20 @@ export function getAllPosts(): BlogPostMeta[] {
 
 /** Lit un article complet (meta + contenu MDX) à partir de son silo + slug. */
 export function getPost(silo: SiloSlug, slug: string): BlogPost | null {
-  const filePath = path.join(BLOG_DIR, silo, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return null;
-
-  const fileContent = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(fileContent);
-
-  if (data.published === false) return null;
-
-  const dateModified = resolveDateModified(data, filePath);
-
-  return {
-    silo,
-    slug,
-    href: `/mag/${silo}/${slug}`,
-    title: data.title ?? "Sans titre",
-    description: data.description ?? "",
-    date: data.date ?? "1970-01-01",
-    dateModified,
-    author: data.author ?? "Hiry",
-    authorSlug: data.authorSlug,
-    tags: Array.isArray(data.tags) ? data.tags : [],
-    image: data.image,
-    published: true,
-    readingTimeMin: computeReadingTime(content),
-    targetQuery: data.targetQuery,
-    faq: Array.isArray(data.faq) ? (data.faq as FaqItem[]) : undefined,
-    content,
-  };
+  return getPostsWithContent(silo).find((p) => p.slug === slug) ?? null;
 }
 
-/** Tous les articles publiés signés par un auteur Person (cf. lib/authors.ts). */
-export function getPostsByAuthor(authorSlug: string): BlogPostMeta[] {
-  return getAllPosts().filter((p) => p.authorSlug === authorSlug);
-}
-
-/** Articles liés (intra-silo uniquement, hors article courant). Limité à `limit`. */
+/** Articles liés : même silo, ceux qui partagent le plus d'étiquettes d'abord, puis les plus récents. */
 export function getRelatedPosts(
   current: { silo: SiloSlug; slug: string },
   limit = 3,
 ): BlogPostMeta[] {
-  return getPostsBySilo(current.silo)
+  const posts = getPostsBySilo(current.silo);
+  const tags = new Set(posts.find((p) => p.slug === current.slug)?.tags);
+  const common = (p: BlogPostMeta) => p.tags.filter((t) => tags.has(t)).length;
+  return posts
     .filter((p) => p.slug !== current.slug)
+    .sort((a, b) => common(b) - common(a))
     .slice(0, limit);
 }
 
@@ -170,52 +161,3 @@ export function getAllPostParams(): { silo: SiloSlug; slug: string }[] {
     getPostsBySilo(silo).map((p) => ({ silo, slug: p.slug })),
   );
 }
-
-// ── Tags transversaux ───────────────────────────────────────────────────────
-// Les tags sont définis librement dans le frontmatter des MDX. On les normalise
-// en slug URL-safe pour générer des pages d'agrégation /mag/tag/<slug>.
-
-/** Convertit un tag affiché ("Soft skills") en slug URL ("soft-skills"). */
-export function tagToSlug(tag: string): string {
-  return tag
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "") // strip diacritics
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-/** Liste tous les tags présents au moins une fois, avec leur compte d'articles. */
-export function getAllTags(): { tag: string; slug: string; count: number }[] {
-  const counts = new Map<string, { tag: string; count: number }>();
-  for (const post of getAllPosts()) {
-    for (const tag of post.tags) {
-      const slug = tagToSlug(tag);
-      const existing = counts.get(slug);
-      if (existing) {
-        existing.count += 1;
-      } else {
-        counts.set(slug, { tag, count: 1 });
-      }
-    }
-  }
-  return Array.from(counts.entries())
-    .map(([slug, { tag, count }]) => ({ slug, tag, count }))
-    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "fr"));
-}
-
-/** Retrouve les articles taggés avec un slug donné (tous silos confondus). */
-export function getPostsByTag(slug: string): BlogPostMeta[] {
-  return getAllPosts().filter((p) =>
-    p.tags.some((t) => tagToSlug(t) === slug),
-  );
-}
-
-/** Retrouve le label d'affichage d'un tag à partir de son slug. */
-export function getTagLabel(slug: string): string | null {
-  const found = getAllTags().find((t) => t.slug === slug);
-  return found ? found.tag : null;
-}
-
-/** Garde-fou : valide qu'une string est bien un silo connu. */
-export { isSiloSlug };

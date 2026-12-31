@@ -1,64 +1,48 @@
-// app/mag/feed.xml/route.ts
-// Flux RSS 2.0 du Mag Hiry. Servi à /mag/feed.xml — lecteurs RSS, Feedly, syndication.
-// Régénéré au build (ISR off — statique car SSG).
-import { getAllPosts } from "@/lib/blog";
-import { getSilo } from "@/lib/silos";
+// Flux RSS 2.0 du Mag, à /mag/feed.xml (adresse inchangée : des lecteurs y
+// sont abonnés). Construit au build, à partir des articles publiés.
+import { getMagSilo, MAG_LEAD, magPosts, signature } from "@/lib/site/mag";
+import { ROUTES } from "@/lib/site/navigation";
+import { absoluteUrl } from "@/lib/site/seo";
+import { frTypo } from "@/lib/site/typo";
 
-const SITE_URL = "https://hiry.fr";
-// Le Mag est publié en français : ses URLs sont préfixées /fr.
-const MAG_BASE = `${SITE_URL}/fr`;
+export const dynamic = "force-static";
 
-function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
+const xml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const rfc822 = (iso: string) => new Date(iso).toUTCString();
 
 export function GET() {
-  const posts = getAllPosts();
-  const lastBuildDate = new Date().toUTCString();
-  const feedUrl = `${SITE_URL}/mag/feed.xml`;
+  const posts = magPosts();
+  const updated = posts.map((p) => p.dateModified).sort().at(-1);
 
   const items = posts
     .map((post) => {
-      const url = `${MAG_BASE}${post.href}`;
-      const pubDate = new Date(post.date).toUTCString();
-      const silo = getSilo(post.silo);
+      const url = absoluteUrl(`/fr${post.href}`);
+      const categories = [getMagSilo(post.silo)?.name, ...post.tags].filter((c): c is string => Boolean(c));
       return `    <item>
-      <title>${escapeXml(post.title)}</title>
+      <title>${xml(frTypo(post.title))}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <description>${escapeXml(post.description)}</description>
-      <pubDate>${pubDate}</pubDate>
-      <author>noreply@hiry.fr (${escapeXml(post.author)})</author>
-      <category>${escapeXml(silo.name)}</category>
-${post.tags.map((t) => `      <category>${escapeXml(t)}</category>`).join("\n")}
+      <description>${xml(frTypo(post.description))}</description>
+      <pubDate>${rfc822(post.date)}</pubDate>
+      <dc:creator>${xml(signature(post).name)}</dc:creator>
+${categories.map((c) => `      <category>${xml(c)}</category>`).join("\n")}
     </item>`;
     })
     .join("\n");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Le Mag Hiry — Recrutement, IA, Soft Skills et Insertion</title>
-    <link>${MAG_BASE}/mag</link>
-    <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
-    <description>Décryptages, guides et données sur le recrutement, l'alternance et l'insertion — par Hiry.</description>
+    <title>Le Mag de Hiry</title>
+    <link>${absoluteUrl(ROUTES.mag)}</link>
+    <atom:link href="${absoluteUrl("/mag/feed.xml")}" rel="self" type="application/rss+xml" />
+    <description>${xml(MAG_LEAD)}</description>
     <language>fr-FR</language>
-    <copyright>© ${new Date().getFullYear()} Hiry. Tous droits réservés.</copyright>
-    <lastBuildDate>${lastBuildDate}</lastBuildDate>
-    <generator>Next.js + Hiry custom RSS route</generator>
-${items}
+${updated ? `    <lastBuildDate>${rfc822(updated)}</lastBuildDate>\n` : ""}${items}
   </channel>
-</rss>`;
+</rss>
+`;
 
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/rss+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
-    },
-  });
+  return new Response(body, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }

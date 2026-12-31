@@ -1,6 +1,6 @@
 // ============================================================
 // Valeurs du formulaire de démo — source unique, en snake_case.
-// Les libellés affichés vivent dans content/entreprises/{fr,en}.ts ;
+// Les libellés affichés vivent dans lib/leads/labels.ts ;
 // les valeurs ci-dessous sont celles envoyées à HubSpot (propriétés de
 // type « liste déroulante » : les valeurs internes doivent correspondre).
 // ============================================================
@@ -114,11 +114,61 @@ export function prefillFromChecklist(checked: readonly ChecklistKey[]): {
 }
 
 /** 250 salariés et plus : segment Grands Comptes, sinon PME. */
-export function segmentFromTaille(taille: Taille): "pme" | "grands_comptes" {
-  return taille === "250_999" || taille === "1000_plus"
+export function segmentFromTaille(taille: Taille | TailleSite): "pme" | "grands_comptes" {
+  return taille === "250_999" ||
+    taille === "1000_plus" ||
+    taille === "250_4999" ||
+    taille === "5000_plus"
     ? "grands_comptes"
     : "pme";
 }
+
+// ------------------------------------------------------------
+// Formulaire de démo du nouveau site (/fr/demo, refonte 2027).
+// Tranches et défis de la fiche validée ; libellés affichés tels quels
+// et envoyés en clair (taille → company_size, défis → message).
+// ------------------------------------------------------------
+
+export const TAILLES_SITE = ["1_9", "10_49", "50_249", "250_4999", "5000_plus"] as const;
+export type TailleSite = (typeof TAILLES_SITE)[number];
+
+export const TAILLES_SITE_LABELS: Record<TailleSite, string> = {
+  "1_9": "1 à 9 salariés",
+  "10_49": "10 à 49 salariés",
+  "50_249": "50 à 249 salariés",
+  "250_4999": "250 à 4 999 salariés",
+  "5000_plus": "5 000 salariés et plus",
+};
+
+export const DEFIS = [
+  "hors_sujet",
+  "postes_difficiles",
+  "tri_cv",
+  "partage_managers",
+  "changer_ats",
+  "autre",
+] as const;
+export type Defi = (typeof DEFIS)[number];
+
+export const DEFIS_LABELS: Record<Defi, string> = {
+  hors_sujet: "Trop de candidatures hors sujet",
+  postes_difficiles: "Des postes difficiles à pourvoir",
+  tri_cv: "Trop de temps passé à trier les CV",
+  partage_managers: "Partager les candidats avec mes managers",
+  changer_ats: "Changer d'ATS",
+  autre: "Autre",
+};
+
+/**
+ * Défis qui correspondent sans ambiguïté à une valeur de la liste
+ * HubSpot « hiry_problematique ». Les autres ne sont transmis qu'en
+ * clair, dans le message : aucune nouvelle valeur n'est créée côté HubSpot.
+ */
+export const DEFI_TO_PROBLEMATIQUE: Partial<Record<Defi, Problematique>> = {
+  hors_sujet: "trop_candidatures",
+  tri_cv: "tri_chronophage",
+  changer_ats: "ats_insatisfaisant",
+};
 
 /** Domaines de messagerie grand public : avertissement non bloquant. */
 const FREE_DOMAINS = new Set([

@@ -8,7 +8,7 @@ const walk = (d) =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(join(d, e.name)) : join(d, e.name)
   );
-const files = process.argv.length > 2 ? process.argv.slice(2) : walk("content").filter((f) => f.endsWith(".mdx"));
+const files = process.argv.length > 2 ? process.argv.slice(2) : walk("content").filter((f) => f.endsWith(".mdx") && !f.startsWith("content/legal/")); // textes contractuels : repris mot pour mot
 
 const L = "(?<![\\p{L}\\p{N}])";
 const R = "(?![\\p{L}\\p{N}])";

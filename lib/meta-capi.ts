@@ -4,6 +4,8 @@
 // Doc: https://developers.facebook.com/docs/marketing-api/conversions-api
 // ============================================================
 
+import { isOffSite } from "./live-site";
+
 const PIXEL_ID = process.env.META_PIXEL_ID || "";
 const ACCESS_TOKEN = process.env.META_CAPI_TOKEN || "";
 const API_VERSION = "v21.0";
@@ -117,6 +119,8 @@ export async function sendMetaEvent({
   clientIp?: string;
   clientUserAgent?: string;
 }): Promise<boolean> {
+  if (isOffSite(sourceUrl)) return false;
+
   // Vérification de la config
   if (!PIXEL_ID || !ACCESS_TOKEN) {
     console.warn("⚠️ Meta CAPI: PIXEL_ID ou ACCESS_TOKEN manquant");

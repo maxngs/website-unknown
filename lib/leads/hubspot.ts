@@ -9,9 +9,9 @@
 // refuse la requête : on renvoie alors les seules propriétés standard
 // pour ne pas perdre le contact.
 // ============================================================
-import type { DemoRequest } from "./schema";
+import type { Lead } from "./schema";
 import { segmentFromTaille } from "./options";
-import type { LeadLabels } from "./labels";
+import { tailleLabel, type LeadLabels } from "./labels";
 
 const API = "https://api.hubapi.com/crm/v3/objects/contacts";
 
@@ -32,7 +32,7 @@ type Properties = Record<string, string>;
 
 /** Propriétés HubSpot d'une demande : valeurs internes pour les listes. */
 export function toHubspotProperties(
-  lead: DemoRequest,
+  lead: Lead,
   labels: LeadLabels
 ): { standard: Properties; custom: Properties } {
   const message = [
@@ -47,8 +47,8 @@ export function toHubspotProperties(
     firstname: lead.firstName,
     lastname: lead.lastName,
     company: lead.company,
-    jobtitle: labels.fonction[lead.fonction],
-    company_size: labels.taille[lead.taille],
+    ...(lead.fonction ? { jobtitle: labels.fonction[lead.fonction] } : {}),
+    company_size: tailleLabel(labels, lead.taille),
     ...(lead.phone ? { phone: lead.phone } : {}),
     ...(message ? { message } : {}),
   };
@@ -64,7 +64,7 @@ export function toHubspotProperties(
   const custom: Properties = {
     hiry_type_demande: lead.mode,
     hiry_segment: segmentFromTaille(lead.taille),
-    hiry_problematique: lead.problematique,
+    ...(lead.problematique ? { hiry_problematique: lead.problematique } : {}),
     hiry_attribution: attribution,
     // Cases à cocher multiples : valeurs séparées par « ; »
     ...(lead.typesPostes.length
@@ -98,23 +98,41 @@ async function call(
   });
 }
 
-/** Crée le contact ; s'il existe déjà (409), le met à jour par email. */
-async function upsert(token: string, email: string, properties: Properties) {
+/**
+ * Crée le contact ; s'il existe déjà (409), le met à jour par email.
+ * Compte plein (402, limite de contacts du forfait) : HubSpot refuse la
+ * création avant de regarder l'e-mail, la fiche existe peut-être déjà.
+ */
+async function upsert(token: string, email: string, properties: Properties, isLead = true) {
   const created = await call(token, API, "POST", {
     ...properties,
-    lifecyclestage: "lead",
+    ...(isLead ? { lifecyclestage: "lead" } : {}),
   });
-  if (created.status !== 409) return created;
-  return call(
+  if (created.status !== 409 && created.status !== 402) return created;
+  const updated = await call(
     token,
     `${API}/${encodeURIComponent(email)}?idProperty=email`,
     "PATCH",
     properties
   );
+  // Pas de fiche à mettre à jour : la vraie cause reste la limite.
+  return created.status === 402 && updated.status === 404 ? created : updated;
+}
+
+/** Formulaire de contact : propriétés standard, étape « lead » si demandé. */
+export async function createOrUpdateContact(
+  properties: Properties,
+  isLead: boolean,
+  token = process.env.HUBSPOT_ACCESS_TOKEN
+): Promise<"ok" | "skipped"> {
+  if (!token) return "skipped";
+  const res = await upsert(token, properties.email, properties, isLead);
+  if (!res.ok) throw new Error(`HubSpot ${res.status}: ${await res.text()}`);
+  return "ok";
 }
 
 export async function upsertHubspotContact(
-  lead: DemoRequest,
+  lead: Lead,
   labels: LeadLabels,
   token = process.env.HUBSPOT_ACCESS_TOKEN
 ): Promise<"ok" | "partial" | "skipped"> {
