@@ -7,6 +7,7 @@
 //    en repli, module HubSpot Meetings intégré et pré-rempli.
 // 3. Confirmation.
 // Aucun mouvement sur cette page.
+import { cookieConsent } from "@/app/components/shared/useCookieConsent";
 import { useEffect, useId, useRef, useState, type FormEvent, type RefObject } from "react";
 import {
   chargerSemaine,
@@ -41,6 +42,11 @@ type Chosen = { start: string; day: string; time: string };
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** Créneau réservé (étape 2), avec le consentement cookies. */
+function trackBooking() {
+  if (cookieConsent()) window.dataLayer?.push({ event: "demo_reservee" });
+}
 
 export default function DemoFlow() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -80,6 +86,7 @@ export default function DemoFlow() {
       if (!data?.meetingBookSucceeded) return;
       const ms = data.meetingsPayload?.bookingResponse?.event?.dateTime;
       setBooked(ms ? describe(ms) : null);
+      trackBooking();
       go(3);
     };
     window.addEventListener("message", onMessage);
@@ -185,6 +192,7 @@ export default function DemoFlow() {
       });
       if (res.ok) {
         setBooked({ day: chosen.day, time: chosen.time });
+        trackBooking();
         go(3);
       } else if (res.error === "pris") {
         setMessage(ERRORS.pris);
