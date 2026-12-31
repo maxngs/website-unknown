@@ -7,12 +7,12 @@
 "use client";
 
 import Script from "next/script";
-import { useCookieConsent } from "./useCookieConsent";
+import { useTrackingAllowed } from "./useCookieConsent";
 
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 
 export function MicrosoftClarity() {
-  const consent = useCookieConsent();
+  const consent = useTrackingAllowed();
 
   if (!CLARITY_ID || !consent) return null;
 

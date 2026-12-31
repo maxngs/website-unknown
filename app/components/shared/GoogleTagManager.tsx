@@ -9,12 +9,12 @@
 "use client";
 
 import Script from "next/script";
-import { useCookieConsent } from "./useCookieConsent";
+import { useTrackingAllowed } from "./useCookieConsent";
 
 const GTM_ID = "GTM-W2CMZ3PZ";
 
 export function GoogleTagManagerHead() {
-  const consent = useCookieConsent();
+  const consent = useTrackingAllowed();
   return (
     <>
       {/* 1. Consent Mode v2 — défaut : tout refusé */}

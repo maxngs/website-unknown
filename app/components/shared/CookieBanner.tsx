@@ -48,7 +48,7 @@ export default function CookieBanner() {
   const handleAccept = () => {
     setCookie(COOKIE_NAME, "accepted", COOKIE_MAX_AGE);
     grantConsent();
-    // Signal à GTM et à Clarity (useCookieConsent) : ils se chargent maintenant.
+    // Signal à GTM et à Clarity (useTrackingAllowed) : ils se chargent maintenant.
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
     }

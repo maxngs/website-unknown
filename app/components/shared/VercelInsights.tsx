@@ -4,10 +4,10 @@
 // comme GTM et Clarity.
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { useCookieConsent } from "./useCookieConsent";
+import { useTrackingAllowed } from "./useCookieConsent";
 
 export function VercelInsights() {
-  if (!useCookieConsent()) return null;
+  if (!useTrackingAllowed()) return null;
   return (
     <>
       <Analytics />
