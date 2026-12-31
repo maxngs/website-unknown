@@ -61,4 +61,5 @@ Choix de l'auteur : Maxime Noguès pour le produit, l'IA, la conformité, la tec
 - [ ] Aucune Pull Request ouverte ne traite déjà ce sujet (`gh api 'repos/maxngs/website-unknown/pulls?state=open'`).
 - [ ] Le slug n'existe pas déjà, et aucun article existant ne vise le même `targetQuery` (pas de cannibalisation : chercher dans `content/mag`).
 - [ ] `node scripts/check-content-links.mjs` passe.
+- [ ] `npm test` passe (lancer `npm ci` avant si besoin). Un échec = pas de livraison : corriger le contenu, jamais le test.
 - [ ] Title ≤ 60 caractères, description ≤ 155 caractères.
