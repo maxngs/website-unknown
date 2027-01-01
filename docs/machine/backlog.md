@@ -37,7 +37,7 @@ Statuts : À faire · En PR · Publié · Bloqué (avec la raison)
 | F3 | Assistant(e) de direction | fiche de poste assistante de direction | Publié | #12 |
 | F4 | Office manager | office manager fiche de poste | Publié | #17 |
 | F5 | Comptable | fiche de poste comptable | Publié | #20 |
-| F6 | Technicien(ne) de maintenance | fiche de poste technicien de maintenance | En PR | |
+| F6 | Technicien(ne) de maintenance | fiche de poste technicien de maintenance | En PR | #24 |
 | F7 | Développeur web | fiche de poste développeur web | À faire | |
 | F8 | Magasinier | fiche de poste magasinier | À faire | |
 | F9 | Chargé(e) de communication | fiche de poste chargé de communication | À faire | |
